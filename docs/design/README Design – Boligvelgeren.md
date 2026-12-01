@@ -53,7 +53,7 @@ Disse reglene gjelder alle skjermer. Bryter en endring en av dem, skal det disku
 
 ## 3. Farger
 
-Alle farger er definert i `tokens.css`. Navnet i første kolonne er variabelnavnet uten `--`.
+Alle farger er definert i `frontend/src/styles/tokens.css`. Navnet i første kolonne er variabelnavnet uten `--`.
 
 | Variabel | Hex | Brukes til |
 |---|---|---|
@@ -113,7 +113,7 @@ Prisen står alltid i Fraunces, så den er lett å finne på alle sider.
 | `radius-md` | 14 px | Knapper og inputfelt |
 | `radius-lg` | 28 px | Store kort og paneler |
 | `radius-pill` | 999 px | Chips og etiketter |
-| `shadow-card` | se `tokens.css` | Bare det viktigste kortet på siden, for eksempel priskortet |
+| `shadow-card` | se `frontend/src/styles/tokens.css` | Bare det viktigste kortet på siden, for eksempel priskortet |
 
 Innholdet er maks 1328 px bredt og står midt på siden.
 
@@ -229,9 +229,6 @@ Kort i listen over boliger som passer. Det viser:
 
 ## 11. Lenker
 
-- **Designlerret med alle skjermene (klikkbar prototype):** https://claude.ai/artifact/KeqeqGDqfX9MULqkTpTWiv
-- **Designsystem:** https://claude.ai/artifact/6jWakP4DYemaFXjVCvG4mw
 - **Figma-prototype fra design-sprinten:** https://www.figma.com/proto/f9bNQQrFzNVeLW0QfJ3fzo/Figma-prototype
-- **Figma-fil med farger og tekststiler:** https://www.figma.com/design/YTrmzzBundsCboW549anlM/Untitled
 
-De to Claude-lenkene er private til de blir delt med resten av teamet.
+

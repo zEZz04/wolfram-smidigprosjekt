@@ -1,5 +1,6 @@
 /* Globale stiler. Farger, skrift og avstand kommer fra tokens.css. */
 @import "./styles/tokens.css";
+@import "./styles/felles.css";
 
 *,
 *::before,
@@ -36,7 +37,7 @@ button {
 }
 
 :focus-visible {
-    outline: 3px solid var(--sun-500);
+    outline: 3px solid var(--fjord-500);
     outline-offset: 3px;
     border-radius: 6px;
 }

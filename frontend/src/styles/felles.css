@@ -1,0 +1,437 @@
+/*
+ * Felles stiler og komponenter som brukes på alle sider.
+ * Følger kapittel 7 i docs/design/README Design – Boligvelgeren.md:
+ * Header, Button, Chip, Badge og TrygghetsBoks.
+ * Importeres i index.css.
+ */
+
+.beholder {
+    width: min(100% - 48px, var(--content-max));
+    margin-inline: auto;
+}
+
+/* Små overtitler i STORE BOKSTAVER, avstand 0,1 em */
+.eyebrow {
+    margin: 0 0 var(--space-4);
+    font: var(--text-eyebrow);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fjord-700);
+}
+
+/* ===================== Button ===================== */
+/* primary: fjord-900 med hvit tekst. secondary: hvit med 1 px line-kant. link: tekst i fjord-900.
+   Høyde 52–56 px og hjørner radius-md. */
+
+.knapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 16px 24px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font: var(--text-label);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+            transform 0.2s,
+            background-color 0.2s,
+            border-color 0.2s,
+            box-shadow 0.2s;
+}
+
+.knapp svg {
+    transition: transform 0.25s;
+}
+
+.knapp:hover svg {
+    transform: translateX(4px);
+}
+
+.knapp--primar {
+    background: var(--fjord-900);
+    color: var(--white);
+    box-shadow: 0 12px 24px -12px rgba(18, 48, 63, 0.7);
+}
+
+.knapp--primar:hover {
+    background: var(--fjord-700);
+    transform: translateY(-2px);
+}
+
+.knapp--sekundar {
+    border-color: var(--line);
+    background: var(--white);
+    color: var(--fjord-900);
+}
+
+.knapp--sekundar:hover {
+    border-color: var(--fjord-500);
+}
+
+.knapp--lenke {
+    min-height: 44px;
+    padding: 10px 4px;
+    background: none;
+    color: var(--fjord-900);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.knapp--lenke:hover {
+    color: var(--fjord-700);
+}
+
+.knapp--liten {
+    min-height: 44px;
+    padding: 10px 18px;
+}
+
+.knapp:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.knapp:disabled svg {
+    transform: none;
+}
+
+/* ===================== Chip (valgknapp) ===================== */
+/* Høyde 44 px, radius-pill. Av: hvit med line-kant. På: fjord-900 med hvit tekst og en hake foran. */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    font: var(--text-label);
+    color: var(--ink-900);
+    cursor: pointer;
+    transition:
+            background-color 0.2s,
+            border-color 0.2s,
+            color 0.2s,
+            transform 0.2s;
+}
+
+.chip:hover {
+    border-color: var(--fjord-500);
+}
+
+.chip:active {
+    transform: scale(0.97);
+}
+
+.chip svg {
+    display: none;
+    width: 16px;
+    height: 16px;
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+    border-color: var(--fjord-900);
+    background: var(--fjord-900);
+    color: var(--white);
+}
+
+.chip[aria-pressed="true"] svg,
+.chip[aria-checked="true"] svg {
+    display: block;
+}
+
+/* ===================== Badge (etikett) ===================== */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    font: var(--text-label);
+}
+
+.badge--match {
+    background: var(--match-100);
+    color: var(--match-ink);
+}
+
+.badge--better {
+    background: var(--match-600);
+    color: var(--white);
+}
+
+.badge--sun {
+    background: var(--sun-100);
+    color: var(--sun-ink);
+}
+
+.badge--info {
+    background: var(--fjord-100);
+    color: var(--fjord-700);
+}
+
+/* ===================== TrygghetsBoks ===================== */
+/* match-100-flate med skjoldikon og tekst i match-ink. Første setning i fet skrift. */
+
+.trygghet {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--match-100);
+    font: var(--text-body);
+    color: var(--match-ink);
+}
+
+.trygghet svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+}
+
+.trygghet p {
+    margin: 0;
+}
+
+.trygghet strong {
+    font-weight: 700;
+}
+
+/* ===================== Header ===================== */
+/* Til venstre: logo med «E» og prosjektnavnet. I midten: «Boligene», «Nabolaget»,
+   «Slik kjøper du nybygg». Til høyre: «Favoritter» med antall og «Snakk med megler». */
+
+.header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    transition:
+            background-color 0.3s,
+            box-shadow 0.3s;
+}
+
+.header--scrollet,
+.header--fast {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 1px 0 var(--line);
+}
+
+.header__rad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+}
+
+.logo {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: var(--text-label);
+    font-size: 17px;
+    color: var(--fjord-900);
+    text-decoration: none;
+}
+
+.logo__e {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--fjord-900);
+    font: 600 22px/1 var(--font-display);
+    color: var(--white);
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.logo:hover .logo__e {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.logo--lys {
+    color: var(--white);
+}
+
+.logo--lys .logo__e {
+    background: var(--white);
+    color: var(--fjord-900);
+}
+
+.header__nav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.header__lenker {
+    display: flex;
+    gap: 8px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.header__lenke {
+    position: relative;
+    display: block;
+    padding: 10px 12px;
+    font: var(--text-label);
+    color: var(--ink-600);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.header__lenke::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: 4px;
+    left: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--fjord-900);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.header__lenke:hover {
+    color: var(--fjord-900);
+}
+
+.header__lenke:hover::after {
+    transform: scaleX(1);
+}
+
+.header__hoyre {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header__favoritter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px;
+    font: var(--text-label);
+    color: var(--fjord-900);
+    text-decoration: none;
+}
+
+.header__favoritter svg {
+    width: 20px;
+    height: 20px;
+}
+
+.header__antall {
+    min-width: 24px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--fjord-100);
+    color: var(--fjord-700);
+    text-align: center;
+}
+
+.header__burger {
+    display: none;
+}
+
+@media (max-width: 1080px) {
+    /* Mobilmeny */
+    .header--aapen {
+        background: var(--mist);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .header__burger {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .header__burger span:not(.sr-only) {
+        display: block;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--fjord-900);
+        transition:
+                transform 0.3s,
+                opacity 0.2s;
+    }
+
+    .header--aapen .header__burger span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .header--aapen .header__burger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .header--aapen .header__burger span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .header__nav {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        flex-direction: column;
+        justify-content: center;
+        gap: 32px;
+        background: var(--mist);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+                opacity 0.3s,
+                visibility 0.3s;
+    }
+
+    .header--aapen .header__nav {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .header__lenker {
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+    }
+
+    .header__lenke {
+        font: 600 28px/36px var(--font-display);
+        color: var(--fjord-900);
+    }
+
+    .header__hoyre {
+        flex-direction: column;
+    }
+}

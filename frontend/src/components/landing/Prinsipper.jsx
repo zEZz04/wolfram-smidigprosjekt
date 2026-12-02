@@ -1,17 +1,26 @@
 import useSynlig from "../../hooks/useSynlig.js";
 
-// De fem reglene vi tok med oss fra brukertesten i designsprinten
+// De fem reglene fra brukertesten, ordrett fra README kapittel 2
 const PRINSIPPER = [
-    { tittel: "Totalpris først", tekst: "Prisen du faktisk skal betale står øverst og tydeligst, ikke gjemt i en PDF." },
     {
-        tittel: "Bare forskjellene",
-        tekst: "Når du sammenligner, viser vi det som skiller boligene, ikke alt som er likt.",
+        tittel: "Totalpris først.",
+        tekst:
+            "Vis alltid totalpris med omkostninger øverst, aldri bare prisen. Fire av fem testpersoner lette etter totalprisen.",
     },
-    { tittel: "Si hva som binder", tekst: "Vi sier tydelig fra når et valg er bindende, og når du kan ombestemme deg." },
-    { tittel: "Alltid vei til et menneske", tekst: "Står du fast, skal det alltid være lett å få snakke med noen." },
     {
-        tittel: "Faste valg, ikke glidere",
-        tekst: "Du velger mellom tydelige alternativer i stedet for å dra i glidebrytere.",
+        tittel: "Bare forskjellene.",
+        tekst:
+            "En sammenligning viser maks fem rader, skjuler like verdier og markerer den beste verdien med en grønn «Bedre»-etikett.",
+    },
+    {
+        tittel: "Si hva som binder.",
+        tekst:
+            "Trygghetsboksen står ved hver knapp som kan føles forpliktende, og den sier tydelig at visning og interesse er uforpliktende.",
+    },
+    { tittel: "Alltid en vei til et menneske.", tekst: "«Snakk med megler» ligger i toppen på hver side." },
+    {
+        tittel: "Faste valg i stedet for glidere.",
+        tekst: "Sol vises med faste tidspunkter (morgen, ettermiddag, kveld), fordi solglideren forvirret testpersonene.",
     },
 ];
 
@@ -33,7 +42,7 @@ export default function Prinsipper() {
                     Det kjøperne sa, ble reglene våre.
                 </h2>
                 <p className="seksjon__ingress vis" style={{ "--i": 2 }}>
-                    Vi testet prototypen med brukere i designsprinten. Hver regel under kommer fra noe de sa eller slet med.
+                    Disse reglene gjelder alle skjermer. Bryter en endring en av dem, skal det diskuteres i teamet først.
                 </p>
 
                 <div className="prinsipper__grid">

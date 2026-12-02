@@ -1,20 +1,43 @@
 import { useState } from "react";
+import { BOLIGER } from "../../data/boliger.js";
+import Chip from "../Chip/Chip.jsx";
 
-// Eksempeldata kun for illustrasjonen på forsiden (6 etasjer x 4 boliger = 24).
-// Ekte boligdata hentes fra backend når boligvelgeren er på plass.
-const ANTALL_ROM = [2, 3, 4, 3, 2, 4, 3, 2, 3, 2, 4, 3, 4, 3, 2, 3, 2, 3, 3, 4, 3, 4, 2, 2];
-const SOLGT = new Set([1, 6, 9, 14, 19, 22]);
-const VALG = [2, 3, 4];
+// Boligene fra boliger.csv. Leilighetene tegnes som bygget, resten som hus foran.
+const LEILIGHETER = BOLIGER.filter((b) => b.type === "Leilighet");
+const ETASJER = [...new Set(LEILIGHETER.map((b) => b.etasje))].sort((a, b) => b - a);
+const HUSGRUPPER = ["Rekkehus", "Tomannsbolig", "Enebolig"]
+    .map((type) => ({ type, boliger: BOLIGER.filter((b) => b.type === type) }))
+    .filter((g) => g.boliger.length > 0);
+
+// Valgene for antall rom. 5 betyr "5 eller flere".
+const VALG = [2, 3, 4, 5];
+
+function passerRom(bolig, rom) {
+    return rom === 5 ? bolig.rom >= 5 : bolig.rom === rom;
+}
+
+function statusFor(bolig, rom) {
+    if (bolig.status === "Solgt") return "solgt";
+    if (bolig.status === "Reservert") return "reservert";
+    return passerRom(bolig, rom) ? "treff" : "ledig";
+}
+
+function Vindu({ bolig, rom }) {
+    return (
+        <span
+            // key-en (se under) gjør at animasjonen spilles av på nytt ved hvert valg
+            className={`vindu vindu--${statusFor(bolig, rom)}`}
+            style={{ "--i": bolig.id }}
+            title={`${bolig.enhet} · ${bolig.type} · ${bolig.rom} rom · ${bolig.status}`}
+        />
+    );
+}
 
 export default function Fasade() {
     const [rom, setRom] = useState(3);
 
-    const boliger = ANTALL_ROM.map((antall, i) => ({
-        nr: i,
-        rom: antall,
-        status: SOLGT.has(i) ? "solgt" : antall === rom ? "treff" : "ledig",
-    }));
-    const treff = boliger.filter((b) => b.status === "treff").length;
+    const treff = BOLIGER.filter((b) => b.status === "Ledig" && passerRom(b, rom)).length;
+    const romTekst = rom === 5 ? "5 eller flere" : rom;
 
     return (
         <figure className="fasade">
@@ -25,38 +48,54 @@ export default function Fasade() {
             </div>
 
             <div
-                className="fasade__bygg"
+                className="fasade__prosjekt"
                 role="img"
-                aria-label={`Illustrasjon av et bygg med 24 boliger. ${treff} ledige boliger har ${rom} rom.`}
+                aria-label={`Illustrasjon av prosjektet med ${BOLIGER.length} boliger. ${treff} ledige boliger har ${romTekst} rom.`}
             >
-                <div className="fasade__tak" />
-                <div className="fasade__rutenett">
-                    {boliger.map((b) => (
-                        // key med antall rom gjør at animasjonen spilles av på nytt ved hvert valg
-                        <span key={`${b.nr}-${rom}`} className={`vindu vindu--${b.status}`} style={{ "--i": b.nr }} />
+                <div className="fasade__bygg">
+                    <div className="fasade__tak" />
+                    <div className="fasade__rutenett">
+                        {ETASJER.map((etasje) =>
+                            LEILIGHETER.filter((b) => b.etasje === etasje).map((b) => (
+                                <Vindu key={`${b.id}-${rom}`} bolig={b} rom={rom} />
+                            )),
+                        )}
+                    </div>
+                    <div className="fasade__inngang" />
+                </div>
+
+                <div className="fasade__nabolag">
+                    {HUSGRUPPER.map((gruppe) => (
+                        <div className={`fasade__husgruppe fasade__husgruppe--${gruppe.type.toLowerCase()}`} key={gruppe.type}>
+                            {gruppe.boliger.map((b) => (
+                                <div className="fasade__hus" key={b.id}>
+                                    <span className="fasade__hustak" />
+                                    <Vindu key={`${b.id}-${rom}`} bolig={b} rom={rom} />
+                                </div>
+                            ))}
+                        </div>
                     ))}
                 </div>
-                <div className="fasade__inngang" />
             </div>
 
             <figcaption className="fasade__panel">
                 <span className="fasade__sporsmal">Hvor mange rom trenger du?</span>
-                <span className="fasade__merknad">Eksempel</span>
 
-                <div className="fasade__valg" role="group" aria-label="Antall rom">
+                <div className="fasade__valg" role="radiogroup" aria-label="Antall rom">
                     {VALG.map((v) => (
-                        <button key={v} type="button" className="valg" aria-pressed={rom === v} onClick={() => setRom(v)}>
-                            {v} rom
-                        </button>
+                        <Chip key={v} valgt={rom === v} onClick={() => setRom(v)}>
+                            {v === 5 ? "5+" : v} rom
+                        </Chip>
                     ))}
                 </div>
 
                 <span className="fasade__treff" aria-live="polite">
           <span className="prikk prikk--treff" />
-                    {treff} ledige boliger passer
+                    {treff === 1 ? "1 ledig bolig passer" : `${treff} ledige boliger passer`}
         </span>
                 <span className="fasade__forklaring">
           <span className="prikk prikk--ledig" /> Ledig
+          <span className="prikk prikk--reservert" /> Reservert
           <span className="prikk prikk--solgt" /> Solgt
         </span>
             </figcaption>

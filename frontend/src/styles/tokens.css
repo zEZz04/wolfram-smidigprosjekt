@@ -1,8 +1,7 @@
 /*
  * Designtokens for Boligvelgeren.
- * Beskrevet i docs/design/README.md. Bruk alltid disse variablene, aldri hex-koder i komponentene.
+ * Beskrevet i docs/design/README Design - Boligvelgeren.md. Bruk alltid disse variablene, aldri hex-koder i komponentene.
  */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap");
 
 :root {
   /* Farger */
@@ -56,11 +55,4 @@
 
   /* Layout */
   --content-max: 1328px;
-}
-
-body {
-  margin: 0;
-  background: var(--mist);
-  color: var(--ink-900);
-  font: var(--text-body);
 }

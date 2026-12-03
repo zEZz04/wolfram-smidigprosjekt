@@ -12,8 +12,7 @@ export default function Oppfordring() {
                         <p className="eyebrow">Klar når du er det</p>
                         <h2>Finn boligen som passer deg.</h2>
                         <p>Start med tre spørsmål. Du trenger ikke logge inn.</p>
-                        {/* TODO: pek til siden med de tre spørsmålene når den er laget */}
-                        <a className="knapp knapp--primar" href="#slik-fungerer-det">
+                        <a className="knapp knapp--primar" href="/sporsmal">
                             Start med tre spørsmål <Pil />
                         </a>
                     </div>

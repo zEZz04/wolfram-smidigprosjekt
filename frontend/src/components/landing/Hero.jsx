@@ -33,8 +33,7 @@ export default function Hero() {
                     </p>
 
                     <div className="hero__knapper">
-                        {/* TODO: pek til siden med de tre spørsmålene når den er laget */}
-                        <a className="knapp knapp--primar" href="#slik-fungerer-det">
+                        <a className="knapp knapp--primar" href="/sporsmal">
                             Start med tre spørsmål <Pil />
                         </a>
                         <a className="knapp knapp--sekundar" href="#maal">

@@ -66,6 +66,7 @@ Alle farger er definert i `frontend/src/styles/tokens.css`. Navnet i første kol
 | `ink-900` | `#15232C` | Brødtekst og overskrifter. |
 | `ink-600` | `#51616B` | Sekundær tekst på `white` og `mist`. |
 | `line` | `#DCE3E6` | Kanter og skillelinjer. |
+| `input-border` | `#C5D0D5` | Kant på inputfelt. |
 | `sun-500` | `#E8894A` | **Bare sol:** solsymbol, solfelt og ringen rundt valgt leilighet. Aldri tekst. |
 | `sun-100` | `#FCEBDD` | Flater om sol og utsikt. Tekst i `sun-ink`. |
 | `sun-ink` | `#8A4317` | Tekst på `sun-100`. |
@@ -146,7 +147,7 @@ Hver komponent skal ligge i `frontend/src/components/`, med én mappe per kompon
 - Høyde 44 px og hjørner `radius-pill`.
 - **Av:** hvit med `line`-kant.
 - **På:** `fjord-900` med hvit tekst og en hake foran.
-- Brukes til soverom, «hva er viktigst» og valg av tidspunkt.
+- Brukes til boligtype, budsjett, antall rom, «hva er viktigst» og valg av tidspunkt.
 
 ### Badge (etikett)
 
@@ -163,16 +164,25 @@ Hver komponent skal ligge i `frontend/src/components/`, med én mappe per kompon
 - Høyde 48 px, kant `#C5D0D5` og hjørner `radius-md`.
 - Valgfrie felt merkes med «(valgfritt)».
 
-### FasadeEnhet (en leilighet i fasaden)
+### FasadeEnhet (en bolig i fasaden)
 
 | Status | Utseende |
 |---|---|
 | `passer` | `match-600` med hvit tekst og match-prosent under |
 | `ledig` | Hvit med mørk tekst |
+| `reservert` | `fjord-100` med stiplet kant i `fjord-500` og tekst i `fjord-700` |
 | `solgt` | `sold` med teksten «Solgt» |
 | `valgt` | 3 px ring i `sun-500` rundt enheten |
 
 Hver enhet er en `<button>` med `aria-label`, for eksempel «Leilighet B-302, passer deg».
+
+Prosjektet har fire boligtyper. Leilighetene vises i bygget, etasje for etasje. Rekkehus, tomannsboliger og eneboliger 
+vises som egne hus foran bygget.
+
+### Boligdata
+
+Boligene ligger i `frontend/src/data/boliger.csv`: 32 boliger, fordelt på 24 leiligheter, 4 rekkehus, 2 tomannsboliger 
+og 2 eneboliger. Hver bolig har status `Ledig`, `Reservert` eller `Solgt`. Totalpris er pris pluss omkostninger. Bare ledige boliger kan passe kjøperen.
 
 ### MatchKort
 
@@ -202,7 +212,7 @@ Kort i listen over boliger som passer. Det viser:
 | # | Skjerm | Side i React | Hva er nytt sammenlignet med prototypen |
 |---|---|---|---|
 | 1 | Annonse | – (bilde til sosiale medier) | Ryddigere bilde, tydelige nøkkeltall og én knapp |
-| 2 | Forside og tre spørsmål | `Forside` | Fremdriftslinje, tydelige chips, trygghetslinje nederst |
+| 2 | Forside og tre spørsmål | `Landingsside` og `TreSporsmal` (adressen `/sporsmal`) | Fremdriftslinje, tydelige chips, trygghetslinje nederst |
 | 3 | Boliger som passer | `Treff` | Klikkbar fasade. Valgt bolig markeres både i fasaden og i listen |
 | 4 | Bolig B-302 | `Bolig` | Totalpris øverst, sol med faste tidspunkter, megler-kort |
 | 5 | Spør om boligen | `Sporsmal` | Kilde på hvert svar, «Når binder du deg?», «Send til megler» |
@@ -210,7 +220,7 @@ Kort i listen over boliger som passer. Det viser:
 | 7 | Favoritter og visning | `Favoritter` | **Ny sammenligning:** kort oppsummering, «Bare forskjeller», stolper og «Bedre» |
 | 8 | Bekreftelse | `Bekreftelse` | «Hva skjer nå?» i tre steg |
 
-**Plassholdere som må fylles inn fra salgsoppgaven:** svar om parkering og felleskostnader, ekte plantegninger og bilder. Alle priser og tall i designet er eksempeldata fra prototypen.
+**Plassholdere som må fylles inn fra salgsoppgaven:** svar om parkering og felleskostnader, ekte plantegninger og bilder. Boligene på nettsiden kommer fra `boliger.csv`.
 
 ## 9. Tilgjengelighet
 

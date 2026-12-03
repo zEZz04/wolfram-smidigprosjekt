@@ -1,30 +1,17 @@
 /*
  * Stiler for landingssiden.
  * Alle farger, skrifter og hjørner kommer fra src/styles/tokens.css.
- * Rekkefølge: felles, meny, hero, fasade, målet, hvorfor, slik fungerer det,
+ * Header, knapper, chips og andre felles deler ligger i src/styles/felles.css.
+ * Rekkefølge: felles, hero, fasade, målet, hvorfor, slik fungerer det,
  * prinsipper, oppfordring, bunntekst, mobil.
  */
 
 /* ===================== Felles ===================== */
 
-.beholder {
-    width: min(100% - 48px, var(--content-max));
-    margin-inline: auto;
-}
-
-.eyebrow {
-    margin: 0 0 var(--space-4);
-    font: var(--text-eyebrow);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--fjord-500);
-}
-
 .seksjon__tittel {
     margin: 0;
     max-width: 18ch;
     font: var(--text-heading-1);
-    letter-spacing: -0.02em;
     color: var(--fjord-900);
 }
 
@@ -62,58 +49,6 @@
     }
 }
 
-/* Knapper */
-.knapp {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 26px;
-    border: 1.5px solid transparent;
-    border-radius: var(--radius-pill);
-    font: var(--text-label);
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-            transform 0.2s,
-            background-color 0.2s,
-            border-color 0.2s,
-            box-shadow 0.2s;
-}
-
-.knapp svg {
-    transition: transform 0.25s;
-}
-
-.knapp:hover svg {
-    transform: translateX(4px);
-}
-
-.knapp--primar {
-    background: var(--fjord-900);
-    color: var(--white);
-    box-shadow: 0 12px 24px -12px rgba(18, 48, 63, 0.7);
-}
-
-.knapp--primar:hover {
-    background: var(--fjord-700);
-    transform: translateY(-2px);
-}
-
-.knapp--sekundar {
-    background: rgba(255, 255, 255, 0.6);
-    border-color: var(--line);
-    color: var(--fjord-900);
-}
-
-.knapp--sekundar:hover {
-    background: var(--white);
-    border-color: var(--fjord-500);
-}
-
-.knapp--liten {
-    padding: 10px 18px;
-}
-
 .hopp {
     position: absolute;
     top: -60px;
@@ -128,106 +63,6 @@
 
 .hopp:focus {
     top: 12px;
-}
-
-/* ===================== Meny ===================== */
-
-.meny {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 50;
-    transition:
-            background-color 0.3s,
-            box-shadow 0.3s;
-}
-
-.meny--scrollet {
-    background: rgba(243, 246, 247, 0.85);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    box-shadow: 0 1px 0 var(--line);
-}
-
-.meny__rad {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    height: 76px;
-}
-
-.logo {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font: 600 22px/1 var(--font-display);
-    letter-spacing: -0.01em;
-    color: var(--fjord-900);
-    text-decoration: none;
-}
-
-.logo svg {
-    width: 34px;
-    height: 34px;
-    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.logo:hover svg {
-    transform: rotate(-8deg) scale(1.06);
-}
-
-.meny__nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.meny__nav ul {
-    display: flex;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.meny__lenke {
-    position: relative;
-    display: block;
-    padding: 8px 12px;
-    font: 500 15px/20px var(--font-sans);
-    color: var(--ink-600);
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.meny__lenke::after {
-    content: "";
-    position: absolute;
-    right: 12px;
-    bottom: 2px;
-    left: 12px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--sun-500);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.meny__lenke:hover,
-.meny__lenke--aktiv {
-    color: var(--fjord-900);
-}
-
-.meny__lenke:hover::after,
-.meny__lenke--aktiv::after {
-    transform: scaleX(1);
-}
-
-.meny__burger {
-    display: none;
 }
 
 /* ===================== Hero ===================== */
@@ -248,7 +83,7 @@
     inset: 0;
     z-index: -1;
     background:
-            radial-gradient(55% 50% at 88% 18%, var(--sun-100) 0%, transparent 65%),
+            radial-gradient(55% 50% at 88% 18%, var(--fjord-100) 0%, transparent 65%),
             radial-gradient(50% 60% at 5% 95%, var(--fjord-100) 0%, transparent 70%),
             var(--mist);
 }
@@ -283,7 +118,7 @@
     border-radius: var(--radius-pill);
     background: var(--white);
     color: var(--fjord-700);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     animation: inn 0.8s both;
 }
 
@@ -291,24 +126,23 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--match-600);
+    background: var(--fjord-500);
     animation: puls 2s infinite;
 }
 
 @keyframes puls {
     0% {
-        box-shadow: 0 0 0 0 rgba(35, 121, 90, 0.55);
+        box-shadow: 0 0 0 0 rgba(58, 113, 137, 0.55);
     }
     70%,
     100% {
-        box-shadow: 0 0 0 10px rgba(35, 121, 90, 0);
+        box-shadow: 0 0 0 10px rgba(58, 113, 137, 0);
     }
 }
 
 .hero__tittel {
     margin: 12px 0 24px;
     font: var(--text-display);
-    letter-spacing: -0.03em;
     color: var(--fjord-900);
 }
 
@@ -356,7 +190,7 @@
     left: 0;
     height: 0.07em;
     border-radius: 4px;
-    background: var(--sun-500);
+    background: var(--match-100);
     transform: scaleX(0);
     transform-origin: left;
     animation: strek 0.8s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
@@ -530,33 +364,39 @@
     }
 }
 
-.fasade__bygg {
+/* Hele prosjektet: leilighetsbygget bak og husene foran */
+.fasade__prosjekt {
     position: relative;
     z-index: 1;
-    width: min(100%, 300px);
+    width: min(100%, 400px);
+    margin: 0 auto;
+}
+
+.fasade__bygg {
+    width: min(100%, 340px);
     margin: 0 auto;
 }
 
 .fasade__tak {
-    height: 18px;
-    margin: 0 -14px;
+    height: 16px;
+    margin: 0 -12px;
     border-radius: 6px 6px 0 0;
     background: var(--fjord-900);
 }
 
 .fasade__rutenett {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    padding: 16px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px;
     background: var(--fjord-700);
 }
 
 .vindu {
     position: relative;
-    aspect-ratio: 1 / 0.82;
-    border-radius: 6px;
-    background: var(--fjord-500);
+    aspect-ratio: 1 / 0.9;
+    border-radius: 5px;
+    background: var(--white);
 }
 
 /* Glassrefleks */
@@ -570,20 +410,25 @@
 
 .vindu--solgt {
     background: var(--sold);
-    opacity: 0.5;
+    opacity: 0.55;
+}
+
+.vindu--reservert {
+    border: 1.5px dashed var(--fjord-500);
+    background: var(--fjord-100);
 }
 
 .vindu--treff {
     background: var(--match-600);
     box-shadow:
             0 0 0 3px var(--match-100),
-            0 0 26px rgba(35, 121, 90, 0.6);
-    animation: lysOpp 0.6s calc(var(--i) * 35ms) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+            0 0 22px rgba(35, 121, 90, 0.6);
+    animation: lysOpp 0.6s calc(var(--i) * 25ms) cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
 
 @keyframes lysOpp {
     0% {
-        background: var(--fjord-500);
+        background: var(--white);
         box-shadow: none;
         transform: scale(0.8);
     }
@@ -594,7 +439,7 @@
 
 .fasade__inngang {
     position: relative;
-    height: 50px;
+    height: 36px;
     background: var(--fjord-700);
 }
 
@@ -603,11 +448,53 @@
     position: absolute;
     bottom: 0;
     left: 50%;
-    width: 54px;
-    height: 40px;
-    margin-left: -27px;
-    border-radius: 27px 27px 0 0;
+    width: 44px;
+    height: 30px;
+    margin-left: -22px;
+    border-radius: 22px 22px 0 0;
     background: var(--fjord-900);
+}
+
+/* Husene foran bygget: rekkehus, tomannsbolig og eneboliger */
+.fasade__nabolag {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 4px 0;
+    border-bottom: 4px solid var(--fjord-900);
+}
+
+.fasade__husgruppe {
+    display: flex;
+    gap: 2px;
+}
+
+.fasade__husgruppe--enebolig {
+    gap: 10px;
+}
+
+.fasade__hus {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 38px;
+    padding: 0 4px 4px;
+    background: var(--fjord-700);
+}
+
+.fasade__hustak {
+    width: 0;
+    height: 0;
+    margin: 0 -4px 4px;
+    border-right: 23px solid transparent;
+    border-bottom: 14px solid var(--fjord-900);
+    border-left: 23px solid transparent;
+    transform: translateY(-1px);
+}
+
+.fasade__hus .vindu {
+    width: 100%;
 }
 
 .fasade__panel {
@@ -628,51 +515,15 @@
     color: var(--fjord-900);
 }
 
-.fasade__merknad {
-    justify-self: end;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    background: var(--mist);
-    font: var(--text-eyebrow);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-600);
-}
-
 .fasade__valg {
     grid-column: 1 / -1;
     display: flex;
     gap: 8px;
 }
 
-.valg {
+.fasade__valg .chip {
     flex: 1;
-    padding: 12px 14px;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius-pill);
-    background: var(--white);
-    font: var(--text-label);
-    color: var(--ink-900);
-    cursor: pointer;
-    transition:
-            background-color 0.2s,
-            border-color 0.2s,
-            color 0.2s,
-            transform 0.2s;
-}
-
-.valg:hover {
-    border-color: var(--fjord-500);
-}
-
-.valg:active {
-    transform: scale(0.97);
-}
-
-.valg[aria-pressed="true"] {
-    border-color: var(--fjord-900);
-    background: var(--fjord-900);
-    color: var(--white);
+    justify-content: center;
 }
 
 .fasade__treff {
@@ -691,8 +542,7 @@
     color: var(--ink-600);
 }
 
-.fasade__forklaring .prikk + .prikk,
-.fasade__forklaring .prikk--solgt {
+.fasade__forklaring .prikk:not(:first-child) {
     margin-left: 8px;
 }
 
@@ -708,7 +558,13 @@
 }
 
 .prikk--ledig {
-    background: var(--fjord-500);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--bar-neutral);
+}
+
+.prikk--reservert {
+    background: var(--fjord-100);
+    box-shadow: inset 0 0 0 1px var(--fjord-500);
 }
 
 .prikk--solgt {
@@ -726,13 +582,12 @@
     max-width: 30ch;
     margin: 0;
     font: 600 clamp(30px, 4vw, 52px) / 1.16 var(--font-display);
-    letter-spacing: -0.02em;
     color: var(--fjord-900);
 }
 
 /* Markeringstusj som tegnes over nøkkelordene */
 .maal__sitat mark {
-    background: linear-gradient(transparent 60%, var(--sun-100) 60%) no-repeat;
+    background: linear-gradient(transparent 60%, var(--fjord-100) 60%) no-repeat;
     background-size: 0% 100%;
     color: inherit;
     transition: background-size 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s;
@@ -779,9 +634,9 @@
     display: inline-block;
     padding: 8px 12px;
     border-radius: var(--radius-pill);
-    background: var(--sun-100);
+    background: var(--fjord-100);
     font: 600 15px/1 var(--font-display);
-    color: var(--sun-ink);
+    color: var(--fjord-700);
 }
 
 .maal__kort h3 {
@@ -859,19 +714,19 @@
     width: 320px;
     height: 320px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(232, 137, 74, 0.3), transparent 65%);
+    background: radial-gradient(circle, rgba(58, 113, 137, 0.45), transparent 65%);
 }
 
 .fratil__etikett {
     display: inline-block;
     margin-bottom: 20px;
     font: var(--text-eyebrow);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .fratil__kort--etter .fratil__etikett {
-    color: var(--sun-500);
+    color: var(--fjord-100);
 }
 
 .fratil__liste {
@@ -918,8 +773,8 @@
 }
 
 .ikon--hake {
-    background: var(--match-600);
-    color: var(--white);
+    background: var(--white);
+    color: var(--fjord-900);
     transform: scale(0);
     transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
     transition-delay: calc(0.9s + var(--i) * 0.12s);
@@ -948,9 +803,9 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--sun-500);
-    color: var(--fjord-900);
-    box-shadow: 0 12px 30px -8px rgba(232, 137, 74, 0.8);
+    background: var(--fjord-900);
+    color: var(--white);
+    box-shadow: 0 12px 30px -8px rgba(18, 48, 63, 0.6);
 }
 
 .fratil__pil svg {
@@ -990,7 +845,7 @@
 }
 
 .slik__linje {
-    background: linear-gradient(90deg, var(--fjord-500), var(--match-600));
+    background: linear-gradient(90deg, var(--fjord-500), var(--fjord-900));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 1.6s cubic-bezier(0.6, 0.1, 0.2, 1) 0.3s;
@@ -1033,11 +888,6 @@
     color: var(--white);
 }
 
-.er-synlig .slik__steg:last-child .slik__nr {
-    border-color: var(--match-600);
-    background: var(--match-600);
-}
-
 .slik__steg h3 {
     margin: 28px 0 10px;
     font: 600 24px/30px var(--font-display);
@@ -1054,9 +904,9 @@
     margin-top: 16px;
     padding: 6px 12px;
     border-radius: var(--radius-pill);
-    background: var(--match-100);
+    background: var(--fjord-100);
     font: 600 13px/18px var(--font-sans);
-    color: var(--match-ink);
+    color: var(--fjord-700);
 }
 
 /* ===================== Prinsipper ===================== */
@@ -1077,7 +927,7 @@
     width: 560px;
     height: 560px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(232, 137, 74, 0.22), transparent 65%);
+    background: radial-gradient(circle, rgba(58, 113, 137, 0.35), transparent 65%);
     animation: svev 12s ease-in-out infinite alternate;
     pointer-events: none;
 }
@@ -1089,7 +939,7 @@
 }
 
 .prinsipper .eyebrow {
-    color: var(--sun-500);
+    color: var(--fjord-100);
 }
 
 .prinsipper .seksjon__tittel {
@@ -1136,13 +986,13 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 137, 74, 0.18), transparent 45%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 45%);
     opacity: 0;
     transition: opacity 0.3s;
 }
 
 .prinsipp:hover {
-    border-color: rgba(232, 137, 74, 0.5);
+    border-color: rgba(255, 255, 255, 0.35);
     transform: translateY(-4px);
 }
 
@@ -1162,8 +1012,8 @@
 }
 
 .prinsipp:hover .prinsipp__nr {
-    color: var(--sun-500);
-    -webkit-text-stroke-color: var(--sun-500);
+    color: var(--white);
+    -webkit-text-stroke-color: var(--white);
 }
 
 .prinsipp h3 {
@@ -1192,14 +1042,13 @@
     overflow: hidden;
     border-radius: var(--radius-lg);
     background:
-            radial-gradient(80% 120% at 100% 0%, rgba(232, 137, 74, 0.25), transparent 60%),
-            var(--sun-100);
+            radial-gradient(80% 120% at 100% 0%, rgba(58, 113, 137, 0.2), transparent 60%),
+            var(--fjord-100);
 }
 
 .oppfordring__tekst h2 {
     margin: 0 0 12px;
     font: var(--text-heading-1);
-    letter-spacing: -0.02em;
     color: var(--fjord-900);
 }
 
@@ -1210,7 +1059,7 @@
 }
 
 .oppfordring .eyebrow {
-    color: var(--sun-ink);
+    color: var(--fjord-700);
 }
 
 /* Lite fasademønster der vinduene lyser opp i en bølge */
@@ -1254,12 +1103,13 @@
 
 .bunn__grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1.4fr 0.8fr 1.2fr;
     gap: 48px;
 }
 
-.logo--lys {
-    color: var(--white);
+.bunn__megler p {
+    margin: 0;
+    max-width: 36ch;
 }
 
 .bunn__om p {
@@ -1270,9 +1120,9 @@
 .bunn__tittel {
     margin: 0 0 16px;
     font: var(--text-eyebrow);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--sun-500);
+    color: var(--fjord-100);
 }
 
 .bunn__liste {
@@ -1290,11 +1140,6 @@
 
 .bunn__liste a:hover {
     color: var(--white);
-}
-
-.bunn__liste--team {
-    gap: 6px;
-    font-size: 15px;
 }
 
 .bunn__linje {
@@ -1318,81 +1163,6 @@
 }
 
 @media (max-width: 960px) {
-    /* Mobilmeny */
-    .meny--aapen {
-        background: var(--mist);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-
-    .meny__burger {
-        position: relative;
-        z-index: 2;
-        display: inline-flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        width: 44px;
-        height: 44px;
-        padding: 10px;
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-    }
-
-    .meny__burger span:not(.sr-only) {
-        display: block;
-        height: 2px;
-        border-radius: 2px;
-        background: var(--fjord-900);
-        transition:
-                transform 0.3s,
-                opacity 0.2s;
-    }
-
-    .meny--aapen .meny__burger span:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-    }
-
-    .meny--aapen .meny__burger span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .meny--aapen .meny__burger span:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
-    }
-
-    .meny__nav {
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        flex-direction: column;
-        justify-content: center;
-        gap: 32px;
-        background: var(--mist);
-        opacity: 0;
-        visibility: hidden;
-        transition:
-                opacity 0.3s,
-                visibility 0.3s;
-    }
-
-    .meny--aapen .meny__nav {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .meny__nav ul {
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .meny__lenke {
-        font: 600 28px/36px var(--font-display);
-        color: var(--fjord-900);
-    }
-
     /* Innhold */
     .hero__innhold,
     .oppfordring__boks,
@@ -1451,7 +1221,7 @@
     }
 
     .slik__linje {
-        background: linear-gradient(180deg, var(--fjord-500), var(--match-600));
+        background: linear-gradient(180deg, var(--fjord-500), var(--fjord-900));
         transform: scaleY(0);
         transform-origin: top;
     }
@@ -1539,8 +1309,32 @@
     }
 
     .fasade__rutenett {
-        gap: 8px;
-        padding: 12px;
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .fasade__nabolag {
+        gap: 6px;
+    }
+
+    .fasade__husgruppe--enebolig {
+        gap: 6px;
+    }
+
+    .fasade__hus {
+        width: 31px;
+        padding: 0 3px 3px;
+    }
+
+    .fasade__hustak {
+        margin: 0 -3px 3px;
+        border-right-width: 18.5px;
+        border-bottom-width: 11px;
+        border-left-width: 18.5px;
+    }
+
+    .fasade__valg .chip {
+        padding-inline: 6px;
     }
 
     .fasade__forklaring {

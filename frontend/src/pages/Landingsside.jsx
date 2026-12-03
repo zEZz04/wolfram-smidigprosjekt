@@ -1,5 +1,5 @@
 import "./Landingsside.css";
-import Meny from "../components/landing/Meny.jsx";
+import Header from "../components/Header/Header.jsx";
 import Hero from "../components/landing/Hero.jsx";
 import Maal from "../components/landing/Maal.jsx";
 import FraTil from "../components/landing/FraTil.jsx";
@@ -14,7 +14,7 @@ export default function Landingsside() {
             <a className="hopp" href="#innhold">
                 Hopp til innholdet
             </a>
-            <Meny />
+            <Header />
             <main id="innhold">
                 <Hero />
                 <Maal />

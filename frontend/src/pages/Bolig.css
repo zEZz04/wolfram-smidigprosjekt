@@ -1,0 +1,263 @@
+/* Stiler for boligsiden (skjerm 4). Bruker match-stolpen og grunnene fra MatchKort.css. */
+
+.bolig {
+    /* Headeren ligger fast øverst (76 px) */
+    /* Ekstra plass nederst, så chat-knappen ikke dekker innholdet */
+    padding: calc(76px + 24px) 0 120px;
+}
+
+.bolig__tilbake {
+    gap: 8px;
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+
+.bolig__tilbake:hover svg {
+    transform: translateX(-4px);
+}
+
+.bolig__oppsett {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 40px;
+    align-items: start;
+    animation: kort-opp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.bolig__venstre {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    min-width: 0;
+}
+
+/* Kortet med pris og knapper følger med når man blar nedover */
+.bolig__kort {
+    position: sticky;
+    top: calc(76px + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.bolig__kort-topp {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.bolig__kort-topp .badge {
+    flex: none;
+    white-space: nowrap;
+}
+
+.bolig__tittel {
+    margin: 0;
+    font: var(--text-heading-2);
+    color: var(--fjord-900);
+}
+
+.bolig__fakta-kort {
+    margin: -12px 0 0;
+    color: var(--ink-600);
+}
+
+.bolig__pris {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font: var(--text-price);
+    color: var(--fjord-900);
+}
+
+.bolig__pris span {
+    font: var(--text-body);
+    color: var(--ink-600);
+}
+
+.bolig__prisdeler {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 16px 0;
+    border-block: 1px solid var(--line);
+}
+
+.bolig__prisdeler div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.bolig__prisdeler dt {
+    color: var(--ink-600);
+}
+
+.bolig__prisdeler dd {
+    margin: 0;
+    font: var(--text-label);
+    color: var(--ink-900);
+}
+
+.bolig__knapper {
+    display: grid;
+    gap: 10px;
+}
+
+.bolig__knapper .knapp,
+.bolig__lagre {
+    width: 100%;
+    justify-content: center;
+}
+
+.bolig__ikke-ledig {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--mist);
+    color: var(--ink-900);
+}
+
+.bolig__seksjon h2 {
+    margin: 0 0 16px;
+    font: var(--text-heading-2);
+    color: var(--fjord-900);
+}
+
+.bolig__forklaring {
+    margin: -8px 0 16px;
+    color: var(--ink-600);
+}
+
+.bolig__fakta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.bolig__fakta div {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--mist);
+}
+
+.bolig__fakta dt {
+    font: var(--text-eyebrow);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-600);
+}
+
+.bolig__fakta dd {
+    margin: 4px 0 0;
+    font: var(--text-label);
+    color: var(--ink-900);
+}
+
+/* Sol med faste tidspunkter: morgen, ettermiddag og kveld (regel 5) */
+.bolig__sol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.bolig__sol li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    color: var(--ink-600);
+}
+
+.bolig__sol li strong {
+    font: var(--text-label);
+    color: var(--ink-900);
+}
+
+.bolig__sol li.har-sol {
+    border-color: transparent;
+    background: var(--sun-100);
+    color: var(--sun-ink);
+}
+
+.bolig__sol-prikk {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--line);
+}
+
+.har-sol .bolig__sol-prikk {
+    background: var(--sun-500);
+}
+
+.bolig__utsikt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.bolig__ukjent {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    padding: 40px 0;
+}
+
+.bolig__ukjent p {
+    margin: 0;
+    color: var(--ink-600);
+}
+
+@media (max-width: 960px) {
+    .bolig__oppsett {
+        grid-template-columns: 1fr;
+    }
+
+    /* På små skjermer: bildene først, så kortet med totalpris, så fakta, sol og match */
+    .bolig__oppsett {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .bolig__venstre {
+        display: contents;
+    }
+
+    .bolig__kort {
+        position: static;
+        order: 1;
+        padding: 24px;
+    }
+
+    .bolig__seksjon {
+        order: 2;
+    }
+}
+
+@media (max-width: 560px) {
+    .bolig__sol {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bolig__oppsett {
+        animation: none;
+    }
+}

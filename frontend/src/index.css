@@ -68,3 +68,35 @@ button {
         transition-delay: 0s !important;
     }
 }
+
+/* ===================== Overgang mellom sider ===================== */
+/* Brukes av gaaTil() i navigasjon.jsx: den gamle siden glir ut, den nye glir inn nedenfra. */
+
+::view-transition-old(root) {
+    animation: side-ut 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: side-inn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both;
+}
+
+@keyframes side-ut {
+    to {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes side-inn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+}

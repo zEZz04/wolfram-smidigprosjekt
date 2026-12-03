@@ -1,0 +1,347 @@
+/* Illustrert nabolagskart. Grønt brukes bare til match og «Bedre» (README kapittel 3),
+   så skog og park tegnes i fjord-farger med små trær. */
+
+.kart {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+    font-family: var(--font-sans);
+    user-select: none;
+}
+
+.kart__bakgrunn {
+    fill: var(--mist);
+}
+
+.kart__skog {
+    fill: var(--fjord-100);
+}
+
+.kart__park {
+    fill: var(--fjord-100);
+}
+
+.kart__tre {
+    fill: var(--bar-neutral);
+    opacity: 0.55;
+}
+
+.kart__bekk {
+    fill: none;
+    stroke: var(--fjord-100);
+    stroke-width: 22;
+    stroke-linecap: round;
+}
+
+.kart__bekk-glans {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 2;
+    stroke-dasharray: 18 26;
+    opacity: 0.7;
+}
+
+.kart__bane {
+    fill: none;
+    stroke: var(--ink-600);
+    stroke-width: 2;
+}
+
+.kart__bane-sviller {
+    fill: none;
+    stroke: var(--ink-600);
+    stroke-width: 12;
+    stroke-dasharray: 2 10;
+    opacity: 0.6;
+}
+
+.kart__plass {
+    fill: var(--white);
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+
+.kart__plattform,
+.kart__leskur {
+    fill: var(--ink-600);
+}
+
+/* Veier: grå kant, hvit vei og stiplet midtlinje, som på en situasjonsplan */
+.kart__veikant,
+.kart__vei,
+.kart__midtlinje,
+.kart__gangvei,
+.kart__sti {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kart__veikant {
+    stroke: var(--line);
+    stroke-width: 24;
+}
+
+.kart__vei {
+    stroke: var(--white);
+    stroke-width: 20;
+}
+
+.kart__veikant--smal {
+    stroke-width: 16;
+}
+
+.kart__vei--smal {
+    stroke-width: 12;
+}
+
+.kart__midtlinje {
+    stroke: var(--bar-neutral);
+    stroke-width: 1.5;
+    stroke-dasharray: 10 8;
+    stroke-linecap: butt;
+}
+
+/* Gangveiene inne på tomta er belegg i samme tone som bakgrunnen, uten kant */
+.kart__gangvei {
+    stroke: var(--mist);
+    stroke-width: 8;
+}
+
+.kart__tre-fri {
+    fill: var(--bar-neutral);
+    opacity: 0.45;
+}
+
+.kart__sti {
+    stroke: var(--ink-600);
+    stroke-width: 2;
+    stroke-dasharray: 3 5;
+    opacity: 0.6;
+}
+
+.kart__gangfelt rect {
+    fill: var(--bar-neutral);
+}
+
+.kart__veinavn {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--ink-600);
+    letter-spacing: 0.04em;
+}
+
+/* Bygg sett ovenfra. Skyggen ligger litt forskjøvet og gir dybde. */
+.kart__skygge {
+    fill: var(--ink-900);
+    opacity: 0.12;
+}
+
+.kart__tak {
+    fill: var(--white);
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+
+.kart__bygg--nabo .kart__tak {
+    fill: var(--mist);
+}
+
+/* Prosjektet */
+.kart__sone {
+    fill: var(--white);
+    stroke: var(--fjord-500);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+}
+
+.kart__sone-lapp {
+    fill: var(--white);
+    stroke: var(--fjord-500);
+    stroke-opacity: 0.5;
+}
+
+.kart__sone-navn {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--fjord-700);
+}
+
+.kart__bygg--prosjekt .kart__tak {
+    fill: var(--fjord-100);
+    stroke: var(--fjord-500);
+}
+
+.kart__byggnavn {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--fjord-900);
+    pointer-events: none;
+}
+
+.kart__oppgang {
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--fjord-700);
+}
+
+.kart__boligbygg.er-valgt .kart__tak {
+    fill: var(--fjord-900);
+    stroke: var(--fjord-900);
+}
+
+.kart__boligbygg.er-valgt .kart__byggnavn,
+.kart__oppgang.er-valgt {
+    fill: var(--white);
+}
+
+/* «Du er her» */
+.kart__her-inn {
+    animation: nal-inn 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+@keyframes nal-inn {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+}
+
+.kart__nal {
+    fill: var(--fjord-900);
+    stroke: var(--white);
+    stroke-width: 2;
+}
+
+.kart__nal-hull {
+    fill: var(--white);
+}
+
+.kart__her-lapp {
+    fill: var(--white);
+    stroke: var(--fjord-900);
+    stroke-width: 1.5;
+}
+
+.kart__her-tekst {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--fjord-900);
+}
+
+/* Ruten: den stiplede linjen toner inn, og fotsporene dukker opp ett etter ett fra prosjektet.
+   Fotsporene animeres bare med opacity, fordi en CSS-transform ville overstyrt rotate() på ellipsen. */
+.kart__rutelinje {
+    fill: none;
+    stroke: var(--fjord-500);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 0.006 0.012;
+    opacity: 0.6;
+    animation: rute-fram var(--varighet, 1.5s) linear backwards;
+}
+
+@keyframes rute-fram {
+    from {
+        opacity: 0;
+    }
+}
+
+.kart__fotspor {
+    fill: var(--fjord-900);
+    animation: fotspor-inn 0.35s ease-out backwards;
+}
+
+@keyframes fotspor-inn {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Stedene */
+.kart__sted {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.25s;
+}
+
+.kart__ring {
+    fill: none;
+    stroke: var(--fjord-500);
+    stroke-width: 3;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.kart__markor {
+    fill: var(--white);
+    stroke: var(--fjord-900);
+    stroke-width: 2;
+    transition:
+            fill 0.2s,
+            transform 0.2s;
+}
+
+.kart__ikon {
+    fill: none;
+    stroke: var(--fjord-900);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.kart__navn {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ink-900);
+    paint-order: stroke;
+    stroke: var(--mist);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.kart__sted:hover .kart__markor {
+    transform: scale(1.1);
+}
+
+.kart__sted:focus-visible .kart__ring,
+.kart__sted.er-valgt .kart__ring {
+    opacity: 1;
+}
+
+.kart__sted.er-valgt .kart__markor {
+    fill: var(--fjord-900);
+}
+
+.kart__sted.er-valgt .kart__ikon {
+    stroke: var(--white);
+}
+
+.kart__sted.er-dempet {
+    opacity: 0.3;
+}
+
+.kart__nord path {
+    fill: var(--fjord-900);
+}
+
+.kart__nord text {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--fjord-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kart__rutelinje,
+    .kart__fotspor,
+    .kart__her-inn {
+        animation: none;
+    }
+}

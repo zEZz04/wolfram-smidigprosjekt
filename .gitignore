@@ -24,3 +24,8 @@ hs_err_pid*
 replay_pid*
 
 .idea
+
+# Hemmeligheter, som API-nøkkelen til Gemini. Se .env.example
+.env
+*.env
+!.env.example

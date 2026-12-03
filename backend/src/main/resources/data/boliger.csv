@@ -1,0 +1,33 @@
+﻿id;enhetsnummer;boligtype;pris;omkostninger;felleskostnader;rom;m2;etasje;sol;utsikt;status
+1;L0101;Leilighet;3760000;20000;2250;2;52.4;1;Øst;Rolig bakgård;Ledig
+2;L0102;Leilighet;5620000;29300;3000;3;74.6;1;Sør;Park og grøntareal;Ledig
+3;L0103;Leilighet;7320000;37800;3700;4;96.2;1;Sørvest;Park og lekeplass;Reservert
+4;L0104;Leilighet;3360000;18000;2100;2;48.8;1;Nord/Øst;Gatemiljø;Ledig
+5;L0105;Leilighet;5270000;27500;2850;3;71.3;1;Vest;Felles takterrasse og gårdsrom;Ledig
+6;L0106;Leilighet;7800000;40200;3900;4;101.5;1;Sør/Vest;Park og grøntareal;Solgt
+7;L0201;Leilighet;3880000;20600;2250;2;52.4;2;Øst;Rolig bakgård;Ledig
+8;L0202;Leilighet;5800000;30200;3000;3;74.6;2;Sør;Park og grøntareal;Ledig
+9;L0203;Leilighet;7550000;38900;3700;4;96.2;2;Sørvest;Park og grøntareal;Ledig
+10;L0204;Leilighet;3470000;18500;2100;2;48.8;2;Nord/Øst;Gatemiljø;Ledig
+11;L0205;Leilighet;5430000;28300;2850;3;71.3;2;Vest;Gårdsrom;Reservert
+12;L0206;Leilighet;8040000;41400;3900;4;101.5;2;Sør/Vest;Park og grøntareal;Ledig
+13;L0301;Leilighet;4030000;21300;2250;2;52.4;3;Øst;Utsikt over byen;Ledig
+14;L0302;Leilighet;6030000;31300;3000;3;74.6;3;Sør;Park og åsene bak;Ledig
+15;L0303;Leilighet;7850000;40400;3700;4;96.2;3;Sørvest;Åpen utsikt mot dalen;Solgt
+16;L0304;Leilighet;3610000;19200;2100;2;48.8;3;Nord/Øst;Nabobygg og gate;Ledig
+17;L0305;Leilighet;5650000;29400;2850;3;71.3;3;Vest;Kveldssol over villaområdet;Ledig
+18;L0306;Leilighet;8360000;43000;3900;4;101.5;3;Sør/Vest;Åpen utsikt mot dalen;Reservert
+19;L0401;Leilighet;4230000;22300;2250;2;52.4;4;Øst;Åpen utsikt over byen;Solgt
+20;L0402;Leilighet;6320000;32800;3000;3;74.6;4;Sør;Åpen utsikt mot dalen;Solgt
+21;L0403;Leilighet;8230000;42300;3700;4;96.2;4;Sørvest;Panoramautsikt mot dalen;Solgt
+22;L0404;Leilighet;3780000;20100;2100;2;48.8;4;Nord/Øst;Tak og byen i nord;Ledig
+23;L0405;Leilighet;5920000;30800;2850;3;71.3;4;Vest;Åpen utsikt mot vest;Reservert
+24;L0406;Leilighet;8760000;45000;3900;4;101.5;4;Sør/Vest;Panoramautsikt mot dalen og byen;Solgt
+25;R01;Rekkehus;6660000;51100;1450;5;128.0;1;Sør;Egen hage mot grøntdrag;Solgt
+26;R02;Rekkehus;6660000;51100;1450;5;128.0;1;Sør;Egen hage mot grøntdrag;Reservert
+27;R03;Rekkehus;5740000;44200;1350;4;112.5;1;Sør/Vest;Egen hage og lekeplass;Ledig
+28;R04;Rekkehus;6880000;52800;1450;5;131.0;1;Vest;Egen hage, kveldssol;Ledig
+29;T01;Tomannsbolig;7880000;70100;650;5;146.0;1;Sør/Øst;Hage og skogkant;Ledig
+30;T02;Tomannsbolig;8030000;71400;650;5;146.0;1;Sør/Vest;Hage og skogkant;Solgt
+31;E01;Enebolig;10150000;102700;350;6;178.0;1;Sør/Vest;Stor hage, åpen utsikt mot dalen;Ledig
+32;E02;Enebolig;10880000;110000;350;6;192.5;1;Sør;Stor hage mot friområde;Reservert

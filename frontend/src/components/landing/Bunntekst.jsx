@@ -1,3 +1,5 @@
+import { Lenke } from "../../navigasjon.jsx";
+
 export default function Bunntekst() {
     return (
         <footer className="bunn" id="om">
@@ -40,6 +42,9 @@ export default function Bunntekst() {
                         Har du spørsmål om boligene, kan du alltid snakke med megleren for prosjektet. Kontaktinformasjonen kommer
                         her.
                     </p>
+                    <Lenke className="knapp knapp--sekundar knapp--liten" til="/megler">
+                        Send et spørsmål til megler
+                    </Lenke>
                 </div>
             </div>
 

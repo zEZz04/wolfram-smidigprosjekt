@@ -1,5 +1,6 @@
 import useSynlig from "../../hooks/useSynlig.js";
 import { Pil } from "./Ikoner.jsx";
+import { Lenke } from "../../navigasjon.jsx";
 
 export default function Oppfordring() {
     const ref = useSynlig(0.3);
@@ -12,9 +13,9 @@ export default function Oppfordring() {
                         <p className="eyebrow">Klar når du er det</p>
                         <h2>Finn boligen som passer deg.</h2>
                         <p>Start med tre spørsmål. Du trenger ikke logge inn.</p>
-                        <a className="knapp knapp--primar" href="/sporsmal">
+                        <Lenke className="knapp knapp--primar" til="/sporsmal">
                             Start med tre spørsmål <Pil />
-                        </a>
+                        </Lenke>
                     </div>
 
                     <div className="oppfordring__monster" aria-hidden="true">

@@ -1,0 +1,42 @@
+/* Liten bryter over kartet: «3D» eller «Flatt kart». Ligger fast til venstre når kartet dras sidelengs på mobil. */
+.kartbytte {
+    position: sticky;
+    left: 8px;
+    z-index: 1;
+    display: inline-flex;
+    margin: 8px 0 -48px 8px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.kartbytte button {
+    min-height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: var(--text-label);
+    font-size: 14px;
+    color: var(--ink-600);
+    cursor: pointer;
+    transition:
+            background-color 0.2s,
+            color 0.2s;
+}
+
+.kartbytte button:hover {
+    color: var(--fjord-900);
+}
+
+.kartbytte button:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 2px;
+}
+
+.kartbytte button[aria-checked="true"] {
+    background: var(--fjord-900);
+    color: var(--white);
+}

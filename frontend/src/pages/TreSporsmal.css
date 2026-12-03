@@ -1,0 +1,191 @@
+/*
+ * Stiler for de tre spørsmålene (skjerm 2).
+ * Chip, knapper og trygghetsboks kommer fra styles/felles.css. Her ligger bare det som er spesielt for denne siden.
+ */
+
+.tresporsmal {
+    /* Headeren ligger fast øverst (76 px) */
+    padding: calc(76px + 48px) 0 80px;
+}
+
+.tresporsmal__beholder {
+    max-width: 760px;
+}
+
+.tresporsmal__kort {
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    animation: kort-inn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ===================== Fremdrift ===================== */
+
+.fremdrift {
+    margin-bottom: 32px;
+}
+
+.fremdrift__tekst {
+    display: block;
+    margin-bottom: var(--space-2);
+    font: var(--text-label);
+    color: var(--ink-600);
+}
+
+.fremdrift__linje {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.fremdrift__linje span {
+    position: relative;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+    overflow: hidden;
+}
+
+/* Fyllet glir inn fra venstre når man går videre, og ut igjen når man går tilbake */
+.fremdrift__linje span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--fjord-900);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fremdrift__linje span.er-fylt::after {
+    transform: scaleX(1);
+}
+
+/* ===================== Spørsmål ===================== */
+
+.sporsmal {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.sporsmal__tittel {
+    padding: 0;
+    font: var(--text-heading-2);
+    color: var(--fjord-900);
+}
+
+.sporsmal__tittel:focus {
+    outline: none;
+}
+
+.sporsmal__hjelp {
+    margin: var(--space-2) 0 24px;
+    color: var(--ink-600);
+}
+
+.sporsmal__valg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.sporsmal__chip {
+    display: inline-flex;
+    animation: chip-inn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.12s + var(--i, 0) * 0.04s) backwards;
+}
+
+/* Når to er valgt, tones de andre valgene ned, men kan fortsatt trykkes for å se at grensen er nådd */
+.sporsmal__chip--dempet .chip {
+    opacity: 0.5;
+}
+
+.sporsmal__valg .chip[aria-pressed="true"] svg,
+.sporsmal__valg .chip[aria-checked="true"] svg {
+    animation: hake-inn 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.sporsmal__teller {
+    margin: var(--space-4) 0 0;
+    font: var(--text-label);
+    color: var(--ink-600);
+}
+
+.tresporsmal__knapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: 36px;
+}
+
+.tresporsmal__trygghet {
+    margin-top: 32px;
+}
+
+/* ===================== Animasjoner ===================== */
+
+/* Spørsmålet glir inn fra høyre når man går videre, og fra venstre når man går tilbake */
+.sporsmal--frem {
+    animation: steg-frem 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sporsmal--tilbake {
+    animation: steg-tilbake 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes steg-frem {
+    from {
+        opacity: 0;
+        transform: translateX(32px);
+    }
+}
+
+@keyframes steg-tilbake {
+    from {
+        opacity: 0;
+        transform: translateX(-32px);
+    }
+}
+
+@keyframes chip-inn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@keyframes hake-inn {
+    from {
+        opacity: 0;
+        transform: scale(0.3) rotate(-20deg);
+    }
+}
+
+@keyframes kort-inn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+    }
+}
+
+@media (max-width: 640px) {
+    .tresporsmal {
+        padding: calc(76px + 24px) 0 48px;
+    }
+
+    .tresporsmal__kort {
+        padding: 24px 20px;
+    }
+
+    .sporsmal__chip {
+        flex: 1 1 calc(50% - var(--space-2));
+    }
+
+    .sporsmal__chip .chip {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,199 @@
+/* Bildegalleri på boligsiden. Bare farger fra tokens.css. */
+
+.galleri {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.galleri__scene {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.galleri__scene:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 3px;
+}
+
+.galleri__bilde {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    animation: galleri-inn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.galleri__bilde--tilbake {
+    animation-name: galleri-inn-tilbake;
+}
+
+@keyframes galleri-inn {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+@keyframes galleri-inn-tilbake {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+
+.galleri__bilde img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.galleri__bilde figcaption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(18, 48, 63, 0.75);
+    color: var(--white);
+    font: var(--text-label);
+    font-size: 13px;
+}
+
+.galleri__plan {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 24px;
+    background: var(--white);
+}
+
+.galleri__plan > * {
+    width: 100%;
+    max-height: 100%;
+}
+
+.galleri__pil {
+    position: absolute;
+    top: 50%;
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--fjord-900);
+    box-shadow: 0 8px 20px -8px rgba(21, 35, 44, 0.5);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.galleri__pil:hover {
+    transform: scale(1.06);
+}
+
+.galleri__pil:focus-visible,
+.galleri__miniatyr:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 2px;
+}
+
+.galleri__pil svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.galleri__pil--forrige {
+    left: 16px;
+}
+
+.galleri__pil--neste {
+    right: 16px;
+}
+
+.galleri__teller {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--ink-900);
+    font: var(--text-label);
+    font-size: 13px;
+}
+
+.galleri__miniatyrer {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 2px;
+    list-style: none;
+}
+
+.galleri__miniatyrer li {
+    flex: 1 1 0;
+    min-width: 48px;
+    max-width: 104px;
+}
+
+.galleri__miniatyr {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--mist);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.7;
+    transition:
+            opacity 0.2s,
+            border-color 0.2s;
+}
+
+.galleri__miniatyr:hover {
+    opacity: 1;
+}
+
+.galleri__miniatyr[aria-current="true"] {
+    border-color: var(--fjord-900);
+    opacity: 1;
+}
+
+.galleri__miniatyr img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.galleri__plan-ikon {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font: var(--text-label);
+    font-size: 13px;
+    color: var(--fjord-700);
+    background: var(--fjord-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galleri__bilde {
+        animation: none;
+    }
+}

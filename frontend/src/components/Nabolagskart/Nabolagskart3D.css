@@ -1,0 +1,343 @@
+/* Isometrisk nabolagskart, i samme stil som Prosjekt3D.
+   Grønt brukes bare til match og «Bedre», og oransje bare til sol (README kapittel 3), så natur tegnes i fjord-farger. */
+
+.kart3d {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font-sans);
+    user-select: none;
+}
+
+/* Modellplaten */
+.kart3d__bakke {
+    fill: var(--mist);
+    stroke: var(--line);
+}
+
+.kart3d__kant-sor {
+    fill: var(--line);
+}
+
+.kart3d__kant-ost {
+    fill: var(--bar-neutral);
+    opacity: 0.6;
+}
+
+.kart3d__skog,
+.kart3d__park {
+    fill: var(--fjord-100);
+}
+
+.kart3d__bekk {
+    fill: none;
+    stroke: var(--fjord-100);
+    stroke-width: 18;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kart3d__bekk-glans {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 2;
+    stroke-dasharray: 18 26;
+    opacity: 0.8;
+}
+
+.kart3d__skinne {
+    fill: none;
+    stroke: var(--ink-600);
+    stroke-width: 2;
+}
+
+.kart3d__sviller {
+    fill: none;
+    stroke: var(--ink-600);
+    stroke-width: 10;
+    stroke-dasharray: 2 9;
+    opacity: 0.5;
+}
+
+.kart3d__plass,
+.kart3d__tomt {
+    fill: var(--white);
+    stroke: var(--line);
+}
+
+.kart3d__tomt {
+    stroke: var(--fjord-500);
+    stroke-opacity: 0.35;
+}
+
+.kart3d__gangvei {
+    fill: var(--mist);
+}
+
+.kart3d__sti {
+    fill: none;
+    stroke: var(--ink-600);
+    stroke-width: 2;
+    stroke-dasharray: 3 5;
+    opacity: 0.6;
+}
+
+/* Veier */
+.kart3d__veikant {
+    fill: var(--line);
+}
+
+.kart3d__vei {
+    fill: var(--white);
+}
+
+.kart3d__midtlinje {
+    fill: none;
+    stroke: var(--bar-neutral);
+    stroke-width: 1.5;
+    stroke-dasharray: 10 8;
+}
+
+.kart3d__gangfelt polygon {
+    fill: var(--bar-neutral);
+}
+
+.kart3d__veinavn {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    fill: var(--ink-600);
+    paint-order: stroke;
+    stroke: var(--white);
+    stroke-width: 3px;
+}
+
+/* Bygg: lys topp, mellomtone mot sør, mørkest mot øst */
+.kart3d__skygge {
+    fill: var(--ink-900);
+    opacity: 0.08;
+}
+
+.kart3d__topp {
+    fill: var(--white);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.kart3d__sor {
+    fill: var(--white);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.kart3d__ost {
+    fill: var(--fjord-100);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.kart3d__tak-sor {
+    fill: var(--bar-neutral);
+    stroke: var(--ink-600);
+    stroke-width: 0.6;
+}
+
+.kart3d__tak-nord {
+    fill: var(--ink-600);
+}
+
+.kart3d__bygg--sted .kart3d__topp {
+    fill: var(--white);
+    stroke: var(--fjord-500);
+}
+
+.kart3d__bygg--plattform .kart3d__topp,
+.kart3d__bygg--leskur .kart3d__topp {
+    fill: var(--ink-600);
+}
+
+/* Prosjektet skiller seg ut med fjord-farger */
+.kart3d__bygg--prosjekt .kart3d__sor,
+.kart3d__bygg--prosjekt .kart3d__topp {
+    fill: var(--fjord-100);
+    stroke: var(--fjord-500);
+}
+
+.kart3d__bygg--prosjekt .kart3d__ost {
+    fill: var(--bar-neutral);
+    stroke: var(--fjord-500);
+}
+
+.kart3d__bygg--prosjekt .kart3d__tak-sor {
+    fill: var(--fjord-500);
+    stroke: var(--fjord-700);
+}
+
+.kart3d__bygg--prosjekt .kart3d__tak-nord {
+    fill: var(--fjord-700);
+}
+
+.kart3d__bygg.er-valgt .kart3d__sor,
+.kart3d__bygg.er-valgt .kart3d__ost,
+.kart3d__bygg.er-valgt .kart3d__topp {
+    fill: var(--fjord-900);
+    stroke: var(--fjord-900);
+}
+
+.kart3d__tre rect {
+    fill: var(--ink-600);
+}
+
+.kart3d__tre circle {
+    fill: var(--bar-neutral);
+    opacity: 0.9;
+}
+
+/* Ruten */
+.kart3d__rutelinje {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.75;
+}
+
+.kart3d__fotspor {
+    fill: var(--fjord-900);
+    stroke: var(--white);
+    stroke-width: 1.5;
+    animation: kart3d-fotspor 0.35s ease-out backwards;
+}
+
+@keyframes kart3d-fotspor {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Stedene */
+.kart3d__sted {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.25s;
+}
+
+.kart3d__stang {
+    stroke: var(--fjord-900);
+    stroke-width: 2;
+}
+
+.kart3d__fot {
+    fill: var(--fjord-900);
+    opacity: 0.35;
+}
+
+.kart3d__ring {
+    fill: none;
+    stroke: var(--fjord-500);
+    stroke-width: 3;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.kart3d__markor {
+    fill: var(--white);
+    stroke: var(--fjord-900);
+    stroke-width: 2;
+    transition:
+            fill 0.2s,
+            transform 0.2s;
+}
+
+.kart3d__ikon {
+    fill: none;
+    stroke: var(--fjord-900);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.kart3d__navn {
+    font-size: 19px;
+    font-weight: 600;
+    fill: var(--ink-900);
+    paint-order: stroke;
+    stroke: var(--white);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.kart3d__sted:hover .kart3d__markor {
+    transform: scale(1.1);
+}
+
+.kart3d__sted:focus-visible .kart3d__ring,
+.kart3d__sted.er-valgt .kart3d__ring {
+    opacity: 1;
+}
+
+.kart3d__sted.er-valgt .kart3d__markor {
+    fill: var(--fjord-900);
+}
+
+.kart3d__sted.er-valgt .kart3d__ikon {
+    stroke: var(--white);
+}
+
+.kart3d__sted.er-dempet {
+    opacity: 0.3;
+}
+
+/* «Du er her» */
+.kart3d__her-inn {
+    animation: kart3d-nal 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+@keyframes kart3d-nal {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+}
+
+.kart3d__nal {
+    fill: var(--fjord-900);
+    stroke: var(--white);
+    stroke-width: 2;
+}
+
+.kart3d__nal-hull {
+    fill: var(--white);
+}
+
+.kart3d__her-lapp {
+    fill: var(--white);
+    stroke: var(--fjord-900);
+    stroke-width: 1.5;
+}
+
+.kart3d__her-tekst {
+    font-size: 16px;
+    font-weight: 700;
+    fill: var(--fjord-900);
+}
+
+.kart3d__nord path {
+    fill: var(--fjord-900);
+}
+
+.kart3d__nord text {
+    font-size: 16px;
+    font-weight: 700;
+    fill: var(--fjord-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kart3d__fotspor,
+    .kart3d__her-inn {
+        animation: none;
+    }
+}

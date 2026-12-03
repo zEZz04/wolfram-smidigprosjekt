@@ -1,0 +1,65 @@
+.plantegning {
+    margin: 0;
+    padding: 12px 12px 8px;
+    border-radius: var(--radius-md);
+    background: var(--mist);
+}
+
+.plantegning svg {
+    width: 100%;
+    height: auto;
+}
+
+.plantegning figcaption {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ink-600);
+    text-align: right;
+}
+
+.plantegning__rom {
+    fill: var(--white);
+    stroke: var(--ink-600);
+    stroke-width: 1.5;
+}
+
+.plantegning__rom--stue {
+    fill: var(--fjord-100);
+}
+
+.plantegning__vegg {
+    fill: none;
+    stroke: var(--fjord-900);
+}
+
+.plantegning__tekst {
+    font: 600 12px var(--font-sans);
+    fill: var(--ink-900);
+    text-anchor: middle;
+}
+
+.plantegning__m2 {
+    font-weight: 400;
+    fill: var(--ink-600);
+}
+
+/* Oransje er bare for sol, se designdokumentet */
+.plantegning__sol circle {
+    fill: var(--sun-500);
+}
+
+.plantegning__sol line {
+    stroke: var(--sun-500);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.plantegning__nord path {
+    fill: var(--ink-600);
+}
+
+.plantegning__nord text {
+    font: 600 11px var(--font-sans);
+    fill: var(--ink-600);
+    text-anchor: middle;
+}

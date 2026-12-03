@@ -6,6 +6,10 @@ services:
     build: ./backend
     ports:
       - "8080:8080"
+    environment:
+      # Leses fra .env i samme mappe (se .env.example). Uten nøkkel virker alt unntatt chatten.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODELL: ${GEMINI_MODELL:-gemini-flash-lite-latest}
 
   frontend:
     build: ./frontend

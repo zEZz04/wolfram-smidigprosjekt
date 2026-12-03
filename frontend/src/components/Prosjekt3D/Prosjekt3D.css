@@ -1,0 +1,382 @@
+/* Isometrisk 3D-visning av prosjektet. Bare tokens: ingen grønn (den er for match), ingen oransje (den er for sol). */
+
+.p3d {
+    margin: 0;
+}
+
+.p3d__ramme {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+}
+
+.p3d__svg {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    font-family: var(--font-sans);
+    overflow: visible;
+}
+
+/* Tomta */
+.p3d__tomt {
+    fill: var(--white);
+    stroke: var(--line);
+}
+
+.p3d__kant-sor {
+    fill: var(--line);
+}
+
+.p3d__kant-ost {
+    fill: var(--bar-neutral);
+    opacity: 0.6;
+}
+
+.p3d__sti {
+    fill: var(--mist);
+}
+
+.p3d__tre rect {
+    fill: var(--ink-600);
+}
+
+.p3d__tre circle {
+    fill: var(--bar-neutral);
+    opacity: 0.85;
+}
+
+.p3d__skygge {
+    fill: var(--ink-900);
+    opacity: 0.08;
+}
+
+/* Leilighetsbygget: lys topp, mellomtone mot sør, mørkest mot øst */
+.p3d__tak {
+    fill: var(--white);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.p3d__vegg-sor {
+    fill: var(--fjord-100);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.p3d__vegg-ost {
+    fill: var(--bar-neutral);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.p3d__omriss {
+    fill: none;
+    stroke: var(--fjord-500);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Boligene: farge etter status */
+.p3d__enhet {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.2s;
+}
+
+polygon.p3d__enhet,
+.p3d__enhet .p3d__gulv {
+    fill: var(--white);
+    stroke: var(--fjord-500);
+    stroke-width: 0.8;
+    transition: fill 0.2s;
+}
+
+polygon.p3d__enhet.er-reservert,
+.p3d__enhet.er-reservert .p3d__gulv {
+    fill: var(--bar-neutral);
+}
+
+polygon.p3d__enhet.er-solgt,
+.p3d__enhet.er-solgt .p3d__gulv {
+    fill: var(--sold);
+    stroke: var(--sold);
+}
+
+/* Boligene som passer kjøperen lyser opp. Grønt betyr match (README kapittel 3). */
+polygon.p3d__enhet.er-treff,
+.p3d__enhet.er-treff .p3d__gulv,
+.p3d__enhet.er-treff .p3d__hus-sor {
+    fill: var(--match-100);
+    stroke: var(--match-600);
+    stroke-width: 1.2;
+}
+
+.p3d__enhet.er-treff .p3d__hustak-sor {
+    fill: var(--match-600);
+}
+
+polygon.p3d__enhet:hover,
+polygon.p3d__enhet:focus-visible,
+.p3d__enhet:hover .p3d__gulv,
+.p3d__enhet:focus-visible .p3d__gulv {
+    fill: var(--fjord-100);
+    stroke: var(--fjord-900);
+    stroke-width: 1.5;
+}
+
+polygon.p3d__enhet.er-valgt,
+.p3d__enhet.er-valgt .p3d__gulv {
+    fill: var(--fjord-900);
+    stroke: var(--fjord-900);
+    cursor: default;
+}
+
+.p3d__rom-vegg-sor {
+    fill: var(--fjord-100);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.6;
+}
+
+.p3d__rom-vegg-ost {
+    fill: var(--bar-neutral);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.6;
+}
+
+.p3d__enhetsnavn {
+    font-size: 9px;
+    font-weight: 700;
+    fill: var(--fjord-900);
+    pointer-events: none;
+}
+
+.p3d__enhet.er-valgt .p3d__enhetsnavn {
+    fill: var(--white);
+}
+
+.p3d__enhet.er-solgt .p3d__enhetsnavn {
+    fill: var(--ink-600);
+}
+
+/* Etasjen som er valgt, synker på plass */
+.p3d__snitt {
+    animation: p3d-inn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes p3d-inn {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+}
+
+/* Husene */
+.p3d__hus-sor {
+    fill: var(--white);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.p3d__hus-ost {
+    fill: var(--fjord-100);
+    stroke: var(--bar-neutral);
+    stroke-width: 0.8;
+}
+
+.p3d__hustak-sor {
+    fill: var(--fjord-500);
+    stroke: var(--fjord-700);
+    stroke-width: 0.8;
+}
+
+.p3d__hustak-nord {
+    fill: var(--fjord-700);
+}
+
+.p3d__enhet:hover .p3d__hus-sor,
+.p3d__enhet:focus-visible .p3d__hus-sor {
+    fill: var(--fjord-100);
+    stroke: var(--fjord-900);
+}
+
+.p3d__enhet.er-solgt .p3d__hus-sor,
+.p3d__enhet.er-solgt .p3d__hus-ost {
+    fill: var(--sold);
+}
+
+.p3d__enhet.er-reservert .p3d__hus-sor {
+    fill: var(--bar-neutral);
+}
+
+.p3d__enhet.er-valgt .p3d__hus-sor,
+.p3d__enhet.er-valgt .p3d__hus-ost {
+    fill: var(--fjord-900);
+    stroke: var(--fjord-900);
+}
+
+.p3d__enhet.er-valgt .p3d__hustak-sor {
+    fill: var(--fjord-700);
+}
+
+/* Kartnålen */
+.p3d__nal path {
+    fill: var(--fjord-900);
+    stroke: var(--white);
+    stroke-width: 2;
+}
+
+.p3d__nal circle {
+    fill: var(--white);
+}
+
+.p3d__nal-inn {
+    animation: p3d-nal 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s backwards;
+}
+
+@keyframes p3d-nal {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+}
+
+/* Etasjevelgeren til høyre, som i en heis */
+.p3d__etasjer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.p3d__etasjer button {
+    position: relative;
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    font: var(--text-label);
+    color: var(--ink-900);
+    cursor: pointer;
+    transition:
+            border-color 0.2s,
+            background-color 0.2s,
+            color 0.2s;
+}
+
+.p3d__etasjer button:hover {
+    border-color: var(--fjord-500);
+}
+
+.p3d__etasjer button:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 2px;
+}
+
+.p3d__etasjer button[aria-checked="true"] {
+    border-color: var(--fjord-900);
+    background: var(--fjord-900);
+    color: var(--white);
+}
+
+.p3d__etasjer .p3d__alle {
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+/* Liten prikk på etasjen der boligen ligger */
+.p3d__din {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--fjord-500);
+}
+
+.p3d__etasjer button[aria-checked="true"] .p3d__din {
+    background: var(--white);
+}
+
+/* Tekst og forklaring under */
+.p3d__tekst {
+    display: grid;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-600);
+}
+
+.p3d__forklaring {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+}
+
+.p3d__forklaring i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 6px;
+    border: 1px solid var(--fjord-500);
+    border-radius: 3px;
+    background: var(--white);
+}
+
+.p3d__forklaring i:first-child {
+    margin-left: 0;
+}
+
+.p3d__forklaring .er-treff {
+    background: var(--match-100);
+    border-color: var(--match-600);
+}
+
+.p3d__forklaring .er-valgt {
+    background: var(--fjord-900);
+    border-color: var(--fjord-900);
+}
+
+.p3d__forklaring .er-reservert {
+    background: var(--bar-neutral);
+}
+
+.p3d__forklaring .er-solgt {
+    background: var(--sold);
+    border-color: var(--sold);
+}
+
+/* På smale skjermer får tegningen hele bredden, og etasjene ligger på rad under: Alle, 1, 2, 3, 4 */
+@media (max-width: 600px) {
+    .p3d__ramme {
+        flex-direction: column;
+        padding: 8px;
+    }
+
+    .p3d__etasjer {
+        flex-direction: row-reverse;
+        justify-content: center;
+    }
+
+    .p3d__etasjer .p3d__alle {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .p3d__snitt,
+    .p3d__nal-inn {
+        animation: none;
+    }
+}

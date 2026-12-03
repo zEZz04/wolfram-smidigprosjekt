@@ -1,5 +1,6 @@
 import Fasade from "./Fasade.jsx";
 import { Pil } from "./Ikoner.jsx";
+import { Lenke } from "../../navigasjon.jsx";
 
 export default function Hero() {
     return (
@@ -33,9 +34,9 @@ export default function Hero() {
                     </p>
 
                     <div className="hero__knapper">
-                        <a className="knapp knapp--primar" href="/sporsmal">
+                        <Lenke className="knapp knapp--primar" til="/sporsmal">
                             Start med tre spørsmål <Pil />
-                        </a>
+                        </Lenke>
                         <a className="knapp knapp--sekundar" href="#maal">
                             Les om målet
                         </a>

@@ -1,0 +1,101 @@
+/* Bekreftelsen etter «Send valget» (/bekreftelse) */
+
+.bekreftelse__beholder {
+    max-width: 1040px;
+}
+
+.bekreftelse__topp {
+    margin-bottom: 40px;
+}
+
+.bekreftelse__topp .megler__tittel {
+    margin: 0;
+}
+
+.bekreftelse__topp p {
+    max-width: 560px;
+}
+
+.bekreftelse__oppsett {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.bekreftelse__undertittel {
+    margin: 0 0 16px;
+    font: var(--text-heading-2);
+    font-size: 24px;
+    line-height: 30px;
+    color: var(--fjord-900);
+}
+
+.bekreftelse__liste a {
+    color: var(--fjord-900);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.bekreftelse__endre {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--ink-600);
+}
+
+.bekreftelse__endre a {
+    color: var(--fjord-900);
+    font-weight: 600;
+}
+
+.bekreftelse__steg {
+    display: grid;
+    gap: 20px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.bekreftelse__steg li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    animation: kort-opp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.12s) backwards;
+}
+
+.bekreftelse__steg .slik__nr {
+    flex: none;
+    border-color: var(--fjord-900);
+    background: var(--fjord-900);
+    color: var(--white);
+}
+
+.bekreftelse__steg h3 {
+    margin: 4px 0 4px;
+    font: var(--text-label);
+    font-size: 17px;
+    color: var(--ink-900);
+}
+
+.bekreftelse__steg p {
+    margin: 0;
+    color: var(--ink-600);
+}
+
+.bekreftelse__tom {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+}
+
+@media (max-width: 900px) {
+    .bekreftelse__oppsett {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bekreftelse__steg li {
+        animation: none;
+    }
+}

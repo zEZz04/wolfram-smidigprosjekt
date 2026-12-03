@@ -157,6 +157,7 @@ Hver komponent skal ligge i `frontend/src/components/`, med én mappe per kompon
 | `better` | `match-600` / hvit | «Bedre» |
 | `sun` | `sun-100` / `sun-ink` | «Kveldssol kl. 13–21» |
 | `info` | `fjord-100` / `fjord-700` | «Sjø fra stua» |
+| `reservert` | `fjord-100` / `fjord-700`, stiplet kant i `fjord-500` | «Reservert» |
 
 ### Input
 
@@ -184,15 +185,124 @@ vises som egne hus foran bygget.
 Boligene ligger i `frontend/src/data/boliger.csv`: 32 boliger, fordelt på 24 leiligheter, 4 rekkehus, 2 tomannsboliger 
 og 2 eneboliger. Hver bolig har status `Ledig`, `Reservert` eller `Solgt`. Totalpris er pris pluss omkostninger. Bare ledige boliger kan passe kjøperen.
 
+Backend har en kopi av samme fil i `backend/src/main/resources/data/boliger.csv`. Endrer dere boligene, må begge filene endres.
+
+- `GET /api/boliger` gir alle boligene.
+- `POST /api/sok` tar imot svarene fra de tre spørsmålene og gir boligene sortert etter match.
+
+Match i prosent regnes ut i `MatchBeregner` i backend: budsjett gir opptil 40 poeng, soverom 35 poeng og «hva er viktigst» 25 poeng. Solgte boliger tas ikke med. En bolig «passer deg» når den er ledig og har minst 75 % match. Vi regner antall soverom som rom minus 1, fordi en av rommene er stue.
+
+Svarene lagres bare i nettleseren (localStorage), slik at kjøperen ikke trenger å logge inn.
+
 ### MatchKort
 
 Kort i listen over boliger som passer. Det viser:
 
+- bilde eller plantegning øverst, med en knapp for å bytte mellom dem
 - leilighetsnummer, rom, kvadratmeter og etasje
-- pris
+- totalpris med omkostninger
 - to etiketter: én for sol og én for utsikt
-- en match-stolpe i `match-600`
-- knappene «Se bolig» og «Lagre»
+- en match-stolpe i `match-600`, og en kort begrunnelse med hake eller kryss for hvert svar
+- knappen «Lagre» med hjerte. Hjertet fylles når boligen er lagret, og antallet vises ved «Favoritter» i Header
+- knappen «Se boligen», som åpner boligsiden. Navnet og bildet er også lenker dit
+- lenken «Spør om boligen», som åpner chatten med boligen valgt
+
+Komponenten ligger i `frontend/src/components/MatchKort/` og brukes både på `Treff` og `Favoritter`. Har kjøperen ikke svart på de tre spørsmålene, vises kortet uten match-stolpe og begrunnelse.
+
+Favorittene lagres i nettleseren (localStorage) som en liste med enhetsnumre, se `frontend/src/favoritter.js`.
+
+### Galleri
+
+- Bildegalleri øverst på boligsiden. Kjøperen blar med pilene, piltastene, ved å sveipe eller ved å trykke på et lite bilde.
+- Hver boligtype har fem bilder (stue, soverom, bad, balkong eller hage, og bygget), og plantegningen ligger sist.
+- Hvert bilde er merket «Illustrasjon» og hva det viser, og telleren viser for eksempel «2 av 6».
+- Komponenten ligger i `src/components/Galleri/`, og listen over bilder per boligtype står i `src/boligbilder.js`.
+
+### Plantegning
+
+- Tegnes i kode ut fra boligdataene: stue og kjøkken til venstre, soverom til høyre, bad og entré nederst.
+- Solretningen vises med en sol i `sun-500` utenfor veggen på solsiden, og nord er markert med en pil.
+- Teksten «Illustrasjon, ikke ekte plantegning» står alltid under.
+
+### Chat («Spør om boligene»)
+
+- Flytende knapp nede til høyre på alle sider, i `fjord-900`. Åpner et panel med samtalen.
+- «Spør om denne boligen» på hvert MatchKort åpner chatten med boligen valgt, og forslagene handler da om den boligen.
+- Tre forslag til spørsmål står som chips før samtalen starter, så kjøperen slipper å finne på et spørsmål selv.
+- Svarene kommer fra `/api/chat` i backend, som bruker Gemini. Boten får bare boligdataene og reglene fra kapittel 2 og 10, og skal alltid oppgi kilde, vise totalpris og si hva som binder.
+- Spør kjøperen om noe som ikke står i boligdataene (parkering, frister, kontrakt), sier boten at det står i salgsoppgaven og viser til megler.
+- Nederst står alltid «Svarene er laget av AI og kan være feil. Sjekk viktige ting med megler.», en påminnelse om ikke å skrive personopplysninger, og knappen «Send til megler». Chatten erstatter ikke megler (regel 4).
+- «Send til megler» bytter panelet til MeglerSkjema, med det siste spørsmålet og boligen fylt inn. Kjøperen mister ikke samtalen, og kommer tilbake til den med «Tilbake til chatten».
+- Samtalen lagres ikke. Den forsvinner når siden lastes på nytt.
+- Nøkkelen til Gemini ligger bare i `.env` på serveren (se `.env.example`), aldri i frontend eller på GitHub. Uten nøkkel svarer chatten at den ikke er satt opp, og viser til megler.
+- Komponenten ligger i `src/components/Chat/`, og `apneChat(enhet)` i `src/chat.js` åpner den fra andre komponenter.
+
+### MeglerSkjema («Send til megler»)
+
+- Brukes i chatpanelet og på siden `/megler`. «Snakk med megler» i Header går til `/megler`, og på boligsiden til `/megler?enhet=L0302`.
+- Feltene er spørsmålet, navn (valgfritt), e-post og telefon. Kjøperen må fylle inn minst én av e-post og telefon, og krysse av for at megler kan kontakte dem.
+- Under knappen står TrygghetsBoksen: det er uforpliktende å spørre, og opplysningene går bare til megler, ikke til chatboten.
+- Når spørsmålet er sendt, tegnes en hake i en sirkel (`match-100` og `match-600`, som TrygghetsBoksen), og kjøperen får en referanse. Vi bruker ikke emoji, fordi ikonene ellers er linjeikoner (kapittel 6).
+- Feilmeldinger vises i `sun-100` over knappen, på norsk.
+- Prototype: `POST /api/megler` sjekker skjemaet og tar vare på henvendelsen i minnet til serveren starter på nytt. Den sendes ikke til en ekte megler, og personopplysningene skrives ikke til loggen. [FYLL INN: hvordan henvendelsene skal nå megleren hos EIER AS i en ekte løsning]
+- Komponenten ligger i `src/components/MeglerSkjema/`.
+
+### Visning («Meld deg på visning»)
+
+- Siden `/visning?enhet=L0302`. Knappen «Meld deg på visning» er hovedknappen på boligsiden når boligen er ledig, og «Snakk med megler» blir sekundærknapp. Solgte og reserverte boliger har ingen visning.
+- Til venstre står boligen med bilde og totalpris, og at visningen er i visningsleiligheten fordi boligene ikke er ferdige.
+- Visningstidene er store valgkort (regel 5) med dag, klokkeslett og ledige plasser («Bare 3 plasser igjen», «Fullt»). Antall personer velges med chips.
+- Kjøperen fyller inn navn og e-post eller telefon (minst én), og godtar at megler kan kontakte dem. Samme feltoppsett og feilmeldinger som i MeglerSkjema.
+- Etter påmelding tegnes haken inn i en sirkel, med når, hvor, bolig og referanse. «Legg i kalenderen» lager en kalenderfil (.ics) i nettleseren.
+- «Be om en privat visning» går til `/megler` med spørsmålet fylt inn.
+- Tidene er fiktive: søndager 13.00–14.00 og tirsdager 17.30–18.30 de neste to ukene, 20 plasser hver. De regnes ut i `Visningstider.java`, og påmeldingene lagres bare i minnet (`POST /api/visning`). [FYLL INN: ekte visningstider og sted fra megleren]
+
+### Kjøpsstegene («Slik fungerer det»)
+
+Forsiden lover fire steg, og hvert steg finnes i løsningen:
+
+1. **Du får beskjed:** `VarselBoks` under stegene på forsiden. E-post eller telefon (minst én) og samtykke, sendes til `POST /api/varsel`.
+2. **Svar på tre spørsmål:** `/sporsmal` med chips, uten innlogging.
+3. **Se og sammenlign:** fasaden på `/treff` lyser opp boligene som passer, og `Sammenligning` på `/favoritter` viser bare det som skiller dem.
+4. **Ranger og send:** pilene på kortene i `/favoritter` setter rekkefølgen (lagres i favorittlisten). `SendValg` sender maks fem ledige eller reserverte boliger til `POST /api/valg`, og `/bekreftelse` viser kvitteringen. Solgte boliger tas ikke med.
+
+Varsler og valg lagres bare i minnet i prototypen, og navn og kontaktinfo lagres ikke i nettleseren. [FYLL INN: frist for å sende valget, og hvordan EIER AS fordeler boligene når flere har samme førstevalg]
+
+### Beliggenhet
+
+- Seksjon på boligsiden under «Sol og utsikt».
+- Øverst står adressen med en kartnål, for eksempel «Dalveien 12, Dalen, oppgang A, leilighet H0302». Leilighetene får bruksenhetsnummer som på ekte norske leiligheter (H + etasje + nummer). Adressene er fiktive. [FYLL INN: ekte adresse fra EIER AS]
+- «Hvor i prosjektet ligger boligen» er en isometrisk 3D-tegning av prosjektet (komponenten `Prosjekt3D`), se under.
+- Ved siden av står de fire nærmeste stedene (buss, dagligvare, barnehage og skole) med gangtid fra døra til boligen. Trykker kjøperen på et av dem, vises fotsporene på nabolagskartet under, fra døra til akkurat denne boligen.
+- Lenken «Se hele nabolaget med buss- og togtider» går til `/nabolaget?enhet=` med boligen, så nabolagssiden husker den.
+- Komponenten ligger i `src/components/Beliggenhet/`, og adressene regnes ut i `adresseFor()` i `src/nabolag.js`.
+
+### Prosjekt3D
+
+- Isometrisk 3D-tegning av prosjektet i SVG, sett fra sørøst. Byggene står på samme plass som i nabolagskartet, så de to visningene henger sammen. Illustrasjon, ikke tegninger fra arkitekten.
+- Etasjevelger til høyre, som i en heis: 4, 3, 2, 1 og «Alle». En prikk viser etasjen boligen ligger i. På mobil ligger knappene på rad under tegningen.
+- Velger kjøperen en etasje, forsvinner etasjene over (et stiplet omriss viser hvor de er), og leilighetene i etasjen vises ovenfra som rom med lave vegger. Etasjen synker på plass med en kort animasjon.
+- «Alle» viser hele bygget, og hver leilighet er et vindusfelt på sørveggen.
+- Farger: boligen kjøperen ser på er `fjord-900` med kartnål, ledige er hvite, reserverte `bar-neutral` og solgte `sold`. Ingen grønn eller oransje. Forklaringen står under tegningen, sammen med en linje som «3. etasje: 4 ledige, 1 reservert, 1 solgt».
+- Hver leilighet og hvert hus er en lenke til boligsiden og kan brukes med tastaturet. Tegningen har en beskrivelse for skjermlesere.
+- Komponenten ligger i `src/components/Prosjekt3D/`. [FYLL INN: ekte plassering av leilighetene fra plantegningene til EIER AS]
+
+### Nabolagskart
+
+- Illustrert kart over nabolaget på siden `/nabolaget` og på boligsiden, tegnet i SVG som en situasjonsplan. Det er merket «Illustrasjon, ikke ekte kart».
+- Kartet viser hvert bygg i prosjektet for seg (leilighetsbygget med oppgang A og B, rekkehusene, tomannsboligen og eneboligene), med en svak skygge som gir litt dybde. Veiene har stiplet midtlinje og gangfelt der gangveien krysser.
+- Skog, park og bekk tegnes i `fjord-100`, fordi grønt bare brukes til match og «Bedre».
+- Når en bolig er valgt, er bygget fylt med `fjord-900`, og en kartnål med «Du er her» står ved døra.
+- Hvert sted er en knapp med et linjeikon. Trykker kjøperen på et sted, vises gangveien fra døra til boligen som fotspor som dukker opp ett etter ett, venstre og høyre fot om hverandre. Uten valgt bolig starter ruten midt i prosjektet.
+- `/nabolaget?enhet=L0302` husker boligen. Øverst står «Du ser nabolaget fra L0302» med adressen og en knapp tilbake til boligen.
+- Under «Gangtid fra» velger kjøperen mellom «Hele prosjektet», boligen fra lenken og favorittene sine. Adressen i nettleseren følger valget, så siden kan deles.
+- Panelet ved siden av viser gangtid og meter, tid med bil, og for buss og tog de neste avgangene («6 min», så klokkeslett). Rutetidene er eksempler.
+- Faste valg over kartet: «Alt», «Barnefamilie», «Pendler», «Tur og natur» og «Hverdag». Et valg demper stedene som betyr minst for den gruppen, og sorterer listen.
+- På mobil holder kartet en lesbar størrelse og kan dras sidelengs. Det starter midt i kartet, der boligene ligger.
+- Alle steder, navn, avstander og rutetider er fiktive og ligger i `src/nabolag.js`. Gangtiden regnes ut fra lengden på ruten fra døra (1 kartenhet er 2 meter, 80 meter i minuttet). [FYLL INN: ekte steder, avstander og rutetider fra EIER AS når adressen er kjent]
+- Kartet vises som standard i isometrisk 3D (`Nabolagskart3D`), i samme stil som Prosjekt3D: en modellplate med kant, bygg i høyden med saltak eller flatt tak, trær i skogen og parken, og prosjektbyggene i fjord-farger. Stedene svever over byggene sine på en tynn stang, så de er lette å treffe. Fotsporene har en hvit kant, så de synes også over mørke tak.
+- En bryter over kartet bytter mellom «3D» og «Flatt kart». Det flate kartet viser avstandene uten skjevhet. Begge bruker de samme stedene, rutene og gangtidene.
+- Komponentene ligger i `src/components/Nabolagskart/`.
 
 ### TrygghetsBoks
 
@@ -203,7 +313,7 @@ Kort i listen over boliger som passer. Det viser:
 ### Header
 
 - Til venstre: logo med «E» og prosjektnavnet.
-- I midten: lenkene «Boligene», «Nabolaget» og «Slik kjøper du nybygg».
+- I midten: lenkene «Boligene», «Nabolaget» (siden `/nabolaget`) og «Slik kjøper du nybygg».
 - Til høyre: «Favoritter» med antall, og knappen «Snakk med megler».
 - Står på alle sider.
 
@@ -213,14 +323,29 @@ Kort i listen over boliger som passer. Det viser:
 |---|---|---|---|
 | 1 | Annonse | – (bilde til sosiale medier) | Ryddigere bilde, tydelige nøkkeltall og én knapp |
 | 2 | Forside og tre spørsmål | `Landingsside` og `TreSporsmal` (adressen `/sporsmal`) | Fremdriftslinje, tydelige chips, trygghetslinje nederst |
-| 3 | Boliger som passer | `Treff` | Klikkbar fasade. Valgt bolig markeres både i fasaden og i listen |
-| 4 | Bolig B-302 | `Bolig` | Totalpris øverst, sol med faste tidspunkter, megler-kort |
-| 5 | Spør om boligen | `Sporsmal` | Kilde på hvert svar, «Når binder du deg?», «Send til megler» |
+| 3 | Boliger som passer | `Treff` (adressen `/treff`) | Klikkbar 3D-fasade (`Prosjekt3D`) der boligene som passer lyser grønt. Trykk i fasaden markerer kortet i listen, og «Vis i fasaden» på kortet markerer boligen i fasaden |
+| 4 | Bolig B-302 | `Bolig` (adressen `/bolig/L0302`) | Totalpris øverst, sol med faste tidspunkter, megler-kort, bildegalleri |
+| 5 | Spør om boligen | `Chat` (panel på alle sider) | Kilde på hvert svar, «Når binder du deg?», «Send til megler». Svarene lages av AI ut fra boligdataene |
 | 6 | Anbefalt for deg | `Anbefalt` | Tre kort med begrunnelse og forklaring av match-prosenten |
-| 7 | Favoritter og visning | `Favoritter` | **Ny sammenligning:** kort oppsummering, «Bare forskjeller», stolper og «Bedre» |
-| 8 | Bekreftelse | `Bekreftelse` | «Hva skjer nå?» i tre steg |
+| 7 | Favoritter og visning | `Favoritter` (adressen `/favoritter`) | **Ny sammenligning** (`Sammenligning`): maks fem rader, «Bare forskjeller», stolper og «Bedre». **Rangering:** «1. valg», «2. valg» med piler opp og ned. **Send valget** (`SendValg`) |
+| 8 | Bekreftelse | `Bekreftelse` (adressen `/bekreftelse`) | Hake som tegnes inn, prioriteringen som ble sendt, referanse og «Hva skjer nå?» i tre steg |
 
 **Plassholdere som må fylles inn fra salgsoppgaven:** svar om parkering og felleskostnader, ekte plantegninger og bilder. Boligene på nettsiden kommer fra `boliger.csv`.
+
+Bildene i `frontend/public/bilder/boliger/` og `frontend/public/bilder/nabolag/` er AI-genererte illustrasjoner. Hver boligtype har ett hovedbilde, og galleriet på boligsiden har i tillegg bilder av rom og uteareal som deles mellom boliger av samme slag. Leiligheter av samme type deler bilde. Bildene er merket «Illustrasjon» på siden og skal byttes ut med ekte bilder fra salgsoppgaven.
+
+Boligsiden (skjerm 4) har bildegalleriet, faktaene, sol og utsikt og beliggenheten til venstre, og et kort med totalpris, prisdelene, «Lagre», «Spør om denne boligen», «Meld deg på visning» og «Snakk med megler» til høyre. Kortet følger med når man blar. Sol vises som tre faste tidspunkter (morgen, ettermiddag og kveld), regnet ut fra himmelretningen. Har kjøperen svart på de tre spørsmålene, vises også match-prosenten og grunnene. På mobil kommer bildene først, så kortet med totalpris.
+
+### Bevegelse
+
+- Sidene bytter med en kort overgang: den gamle siden toner ut, og den nye glir inn nedenfra.
+- På `TreSporsmal` glir neste spørsmål inn fra høyre, og forrige fra venstre. Fremdriftslinjen fylles gradvis.
+- Kortene på `Treff` og `Favoritter` glir inn ett etter ett, og match-stolpen fylles opp.
+- I galleriet glir neste bilde inn fra høyre, og forrige fra venstre.
+- Chatpanelet glir opp fra knappen, og hver ny melding toner inn. Tre prikker viser at svaret skrives.
+- Når et spørsmål er sendt til megler, tegnes sirkelen og så haken.
+- På nabolagskartet dukker fotsporene opp ett etter ett fra boligene til stedet kjøperen har valgt.
+- Har brukeren slått av animasjoner i operativsystemet, vises alt uten bevegelse.
 
 ## 9. Tilgjengelighet
 

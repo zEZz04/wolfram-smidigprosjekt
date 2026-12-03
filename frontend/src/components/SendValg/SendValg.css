@@ -1,0 +1,77 @@
+/* «Send valget ditt» nederst på favoritter */
+
+.sendvalg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 48px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.sendvalg__tittel {
+    margin: 0 0 8px;
+    font: var(--text-heading-2);
+    color: var(--fjord-900);
+}
+
+.sendvalg__ingress {
+    margin: 0 0 20px;
+    color: var(--ink-600);
+}
+
+.sendvalg__liste {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: valg;
+}
+
+.sendvalg__liste li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--mist);
+    counter-increment: valg;
+    color: var(--ink-900);
+}
+
+.sendvalg__liste li > span:first-child::before {
+    content: counter(valg) ". ";
+    font-weight: 700;
+    color: var(--fjord-900);
+}
+
+.sendvalg__pris {
+    flex: none;
+    font: var(--text-label);
+    color: var(--fjord-900);
+}
+
+.sendvalg__merke {
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.sendvalg__merknad {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--ink-600);
+}
+
+@media (max-width: 900px) {
+    .sendvalg {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 24px;
+    }
+}

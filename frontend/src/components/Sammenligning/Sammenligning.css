@@ -1,0 +1,136 @@
+/* Sammenligning av favorittene. Grønt («Bedre») bare på den beste verdien. */
+
+.sammenligning {
+    margin: 40px 0;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+}
+
+.sammenligning__topp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.sammenligning__topp .treff__undertittel {
+    margin: 0 0 4px;
+}
+
+.sammenligning__ingress {
+    margin: 0;
+    color: var(--ink-600);
+}
+
+.sammenligning__bryter {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: var(--text-label);
+    color: var(--ink-900);
+    cursor: pointer;
+}
+
+.sammenligning__bryter input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--fjord-900);
+}
+
+.sammenligning__bryter:has(input:focus-visible) {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 2px;
+}
+
+.sammenligning__rull {
+    overflow-x: auto;
+}
+
+.sammenligning__tabell {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+}
+
+.sammenligning__tabell th,
+.sammenligning__tabell td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.sammenligning__tabell thead th {
+    font: var(--text-label);
+    color: var(--fjord-900);
+}
+
+.sammenligning__nr {
+    color: var(--ink-600);
+}
+
+.sammenligning__tabell tbody th {
+    width: 150px;
+    font: var(--text-label);
+    font-size: 14px;
+    color: var(--ink-600);
+}
+
+.sammenligning__tabell tbody tr:last-child th,
+.sammenligning__tabell tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.sammenligning__verdi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-900);
+}
+
+.sammenligning__bedre {
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.sammenligning__stolpe {
+    display: block;
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 3px;
+    background: var(--mist);
+    overflow: hidden;
+}
+
+.sammenligning__stolpe span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--bar-neutral);
+    transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.er-bedre .sammenligning__stolpe span {
+    background: var(--match-600);
+}
+
+.sammenligning__like {
+    margin: 0;
+    color: var(--ink-600);
+}
+
+@media (max-width: 700px) {
+    .sammenligning {
+        padding: 20px;
+    }
+}

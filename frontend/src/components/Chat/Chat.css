@@ -1,0 +1,304 @@
+/* «Spør om boligene» – flytende knapp og panel nede til høyre. Bare farger fra tokens.css. */
+
+.chat__apne {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--fjord-900);
+    color: var(--white);
+    font: var(--text-label);
+    box-shadow: 0 16px 32px -12px rgba(18, 48, 63, 0.7);
+    cursor: pointer;
+    transition:
+            transform 0.2s,
+            background-color 0.2s,
+            opacity 0.2s;
+}
+
+.chat__apne:hover {
+    background: var(--fjord-700);
+    transform: translateY(-2px);
+}
+
+.chat__apne:focus-visible,
+.chat__lukk:focus-visible,
+.chat__felt:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 2px;
+}
+
+.chat__apne.er-skjult {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chat__apne svg {
+    flex: none;
+    max-width: none;
+}
+
+.chat {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, calc(100vw - 32px));
+    height: min(640px, calc(100vh - 120px));
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    animation: chat-inn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transform-origin: bottom right;
+}
+
+@keyframes chat-inn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+}
+
+.chat__topp {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 20px 20px 16px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--mist);
+}
+
+.chat__tittel {
+    margin: 0;
+    font: var(--text-heading-2);
+    font-size: 22px;
+    line-height: 28px;
+    color: var(--fjord-900);
+}
+
+.chat__undertittel {
+    margin: 4px 0 0;
+    font: var(--text-eyebrow);
+    color: var(--ink-600);
+}
+
+.chat__lukk {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--ink-900);
+    cursor: pointer;
+}
+
+.chat__lukk svg {
+    width: 20px;
+    height: 20px;
+}
+
+.chat__liste {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 20px 8px;
+    overflow-y: auto;
+}
+
+.chat__start p {
+    margin: 0 0 var(--space-4);
+    font: var(--text-body);
+    color: var(--ink-900);
+}
+
+.chat__forslag {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chat__forslag .chip {
+    text-align: left;
+    font-weight: 500;
+}
+
+.chat__boble {
+    max-width: 88%;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font: var(--text-body);
+    white-space: pre-line;
+    animation: boble-inn 0.22s ease-out backwards;
+}
+
+@keyframes boble-inn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.chat__boble--bruker {
+    align-self: flex-end;
+    background: var(--fjord-900);
+    color: var(--white);
+    border-bottom-right-radius: 4px;
+}
+
+.chat__boble--bot {
+    align-self: flex-start;
+    background: var(--mist);
+    color: var(--ink-900);
+    border-bottom-left-radius: 4px;
+}
+
+.chat__hvem {
+    display: block;
+    margin-bottom: 2px;
+    font: var(--text-eyebrow);
+    opacity: 0.75;
+}
+
+.chat__skriver {
+    display: inline-flex;
+    gap: 5px;
+    padding: 16px;
+}
+
+.chat__skriver span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bar-neutral);
+    animation: prikk 1s infinite ease-in-out;
+}
+
+.chat__skriver span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.chat__skriver span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes prikk {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+.chat__feil {
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    font: var(--text-body);
+    color: var(--ink-900);
+}
+
+/* Skjemaet til megler inne i panelet */
+.chat__megler {
+    flex: 1;
+    padding: 12px 20px 20px;
+    overflow-y: auto;
+    animation: boble-inn 0.22s ease-out backwards;
+}
+
+.chat__tilbake {
+    min-height: 36px;
+    margin-bottom: 8px;
+    padding: 4px 0;
+}
+
+.chat__skjema {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
+}
+
+.chat__felt {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-pill);
+    font: var(--text-body);
+    color: var(--ink-900);
+}
+
+.chat__send {
+    flex: none;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+}
+
+.chat__bunn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px 16px;
+}
+
+.chat__bunn p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-600);
+}
+
+.chat__bunn .knapp {
+    flex: none;
+}
+
+@media (max-width: 560px) {
+    .chat {
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+    }
+
+    .chat__apne {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat,
+    .chat__boble,
+    .chat__skriver span {
+        animation: none;
+    }
+}

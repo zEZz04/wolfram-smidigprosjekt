@@ -1,0 +1,83 @@
+/* Siden «Snakk med megler» (/megler). */
+
+.megler {
+    /* Headeren ligger fast øverst (76 px), og chat-knappen skal ikke dekke skjemaet */
+    padding: calc(76px + 48px) 0 120px;
+}
+
+.megler__oppsett {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 56px;
+    align-items: start;
+    animation: kort-opp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.megler__tittel {
+    margin: 0 0 16px;
+    font: var(--text-heading-1);
+    letter-spacing: -0.02em;
+    color: var(--fjord-900);
+}
+
+.megler__tekst p {
+    margin: 0 0 24px;
+    font: var(--text-body-lg);
+    color: var(--ink-600);
+}
+
+.megler__punkter {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.megler__punkter li {
+    position: relative;
+    padding-left: 28px;
+    color: var(--ink-900);
+}
+
+.megler__punkter li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fjord-500);
+}
+
+.megler__kort {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 900px) {
+    .megler__oppsett {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .megler__tittel {
+        font: var(--text-heading-2);
+        font-size: 34px;
+        line-height: 40px;
+    }
+
+    .megler__kort {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .megler__oppsett {
+        animation: none;
+    }
+}

@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import { Hjerte } from "../landing/Ikoner.jsx";
+import { Lenke } from "../../navigasjon.jsx";
+import { useFavoritter } from "../../favoritter.js";
 
 // Header etter README kapittel 7. Står på alle sider.
 const LENKER = [
     { href: "/sporsmal", tekst: "Boligene" },
-    { href: "#", tekst: "Nabolaget" }, // TODO: egen side for nabolaget
+    { href: "/nabolaget", tekst: "Nabolaget" },
     { href: "/#slik-fungerer-det", tekst: "Slik kjøper du nybygg" },
 ];
 
-export default function Header({ alltidBakgrunn = false, antallFavoritter = 0 }) {
+export default function Header({ alltidBakgrunn = false, antallFavoritter }) {
+    // Uten tall fra siden viser vi antall favoritter som er lagret i nettleseren
+    const lagrede = useFavoritter();
+    const antall = antallFavoritter ?? lagrede.length;
     const [scrollet, setScrollet] = useState(false);
     const [aapen, setAapen] = useState(false);
 
@@ -47,25 +52,31 @@ export default function Header({ alltidBakgrunn = false, antallFavoritter = 0 })
                     <ul className="header__lenker">
                         {LENKER.map((l) => (
                             <li key={l.tekst}>
-                                <a href={l.href} className="header__lenke" onClick={lukk}>
-                                    {l.tekst}
-                                </a>
+                                {/* Lenker til egne sider bytter med myk overgang. Lenker med # er vanlige ankerlenker. */}
+                                {l.href.startsWith("/") && !l.href.includes("#") ? (
+                                    <Lenke til={l.href} className="header__lenke" onClick={lukk}>
+                                        {l.tekst}
+                                    </Lenke>
+                                ) : (
+                                    <a href={l.href} className="header__lenke" onClick={lukk}>
+                                        {l.tekst}
+                                    </a>
+                                )}
                             </li>
                         ))}
                     </ul>
 
                     <div className="header__hoyre">
-                        {/* TODO: egen side for favoritter */}
-                        <a href="#" className="header__favoritter" onClick={lukk}>
+                        <Lenke til="/favoritter" className="header__favoritter" onClick={lukk}>
                             <Hjerte />
                             Favoritter
-                            <span className="header__antall" aria-label={`${antallFavoritter} lagret`}>
-                {antallFavoritter}
+                            <span className="header__antall" aria-label={`${antall} lagret`}>
+                {antall}
               </span>
-                        </a>
-                        <a className="knapp knapp--primar knapp--liten" href="/#megler" onClick={lukk}>
+                        </Lenke>
+                        <Lenke className="knapp knapp--primar knapp--liten" til="/megler" onClick={lukk}>
                             Snakk med megler
-                        </a>
+                        </Lenke>
                     </div>
                 </nav>
 

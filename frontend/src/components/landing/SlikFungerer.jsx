@@ -1,4 +1,5 @@
 import useSynlig from "../../hooks/useSynlig.js";
+import VarselBoks from "./VarselBoks.jsx";
 
 const STEG = [
     {
@@ -45,6 +46,8 @@ export default function SlikFungerer() {
                         ))}
                     </ol>
                 </div>
+
+                <VarselBoks />
             </div>
         </section>
     );

@@ -1,0 +1,16 @@
+# Oppsett for backenden på Render (gratisplan). Render leser denne filen når du lager en «Blueprint».
+# Gratisplanen sover etter ca. 15 minutter uten trafikk. Første kall etterpå tar 30–60 sekunder.
+services:
+  - type: web
+    name: wolfram-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/helse
+    envVars:
+      # Lim inn nøkkelen i Render sitt dashbord. Den skal aldri ligge i repoet.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODELL
+        value: gemini-flash-lite-latest

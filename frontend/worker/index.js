@@ -11,4 +11,12 @@ export default {
         }
         return env.ASSETS.fetch(request);
     },
+
+    // Kjøres av en planlagt trigger (cron) som er lagt inn i Cloudflare-dashbordet, ikke i wrangler.jsonc,
+    // fordi forhåndsvisningen av PR-er feiler med cron i konfigurasjonen. Render sin gratisplan sovner etter
+    // 15 minutter uten trafikk, så pingen holder backenden våken mens sensor kan åpne siden.
+    // Skru av og på: se docs/hosting.md.
+    async scheduled(event, env, ctx) {
+        ctx.waitUntil(fetch(new URL("/api/helse", env.BACKEND_URL)));
+    },
 };

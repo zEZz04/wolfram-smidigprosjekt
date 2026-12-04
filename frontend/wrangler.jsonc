@@ -1,0 +1,17 @@
+// Oppsett for Cloudflare Workers. Cloudflare bygger med «npm run build» og publiserer med «npx wrangler deploy».
+{
+    "name": "wolfram-smidigprosjekt",
+    "main": "worker/index.js",
+    "compatibility_date": "2026-11-01",
+    "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        // Ukjente stier som /bolig/L0302 og /nabolaget får index.html, så React-ruteren tar over
+        "not_found_handling": "single-page-application",
+        // /api/... skal alltid til Worker-skriptet, aldri til filene
+        "run_worker_first": ["/api/*"]
+    },
+    "vars": {
+        "BACKEND_URL": "https://wolfram-backend.onrender.com"
+    }
+}

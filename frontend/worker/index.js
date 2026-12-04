@@ -11,4 +11,11 @@ export default {
         }
         return env.ASSETS.fetch(request);
     },
+
+    // Kjøres hvert 10. minutt (se «triggers» i wrangler.jsonc). Render sin gratisplan sovner etter
+    // 15 minutter uten trafikk, så pingen holder backenden våken mens sensor kan åpne siden.
+    // Skru av etter vurderingen: se docs/hosting.md.
+    async scheduled(event, env, ctx) {
+        ctx.waitUntil(fetch(new URL("/api/helse", env.BACKEND_URL)));
+    },
 };

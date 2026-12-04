@@ -41,6 +41,25 @@ Det er greit, fordi dataene er fiktive.
 
 Adressen til backenden står i `frontend/wrangler.jsonc` under `vars`. Bytter dere backend, endre den der.
 
+## Holde backenden våken
+
+Workeren pinger `/api/helse` hvert 10. minutt (`triggers` i `frontend/wrangler.jsonc`), så backenden aldri sovner
+og sensor slipper å vente. Én tjeneste som kjører hele døgnet bruker ca. 744 av 750 gratis timer i måneden hos Render.
+
+## Skru av siden etter vurderingen
+
+1. **Render:** åpne `wolfram-backend` → **Settings** → helt nederst **Suspend Web Service**.
+   Da stopper backenden og bruker ingen timer.
+2. **Cloudflare:** åpne Workeren `wolfram-smidigprosjekt` → **Settings** → **Domains & Routes**
+   og skru av `workers.dev`-adressen. Under **Settings → Trigger events** kan du slette pingen.
+
+## Skru på igjen før siste innlevering
+
+1. **Render:** åpne `wolfram-backend` → **Resume Web Service**. Vent til status er **Live**.
+2. **Cloudflare:** skru på `workers.dev`-adressen igjen under **Domains & Routes**.
+   Har du slettet pingen i dashbordet, kommer den tilbake ved neste push til `main`, eller legg den inn igjen der.
+3. Sjekk at `https://<adresse>/api/helse` svarer.
+
 ## Lokalt
 
 Ingenting er endret lokalt. `docker compose up --build` virker som før.

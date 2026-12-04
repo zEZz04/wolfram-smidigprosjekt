@@ -43,8 +43,12 @@ Adressen til backenden står i `frontend/wrangler.jsonc` under `vars`. Bytter de
 
 ## Holde backenden våken
 
-Workeren pinger `/api/helse` hvert 10. minutt (`triggers` i `frontend/wrangler.jsonc`), så backenden aldri sovner
-og sensor slipper å vente. Én tjeneste som kjører hele døgnet bruker ca. 744 av 750 gratis timer i måneden hos Render.
+Workeren pinger `/api/helse` hvert 10. minutt (`scheduled` i `frontend/worker/index.js`), så backenden aldri sovner
+og sensor slipper å vente.
+
+Tidsplanen legges inn i Cloudflare, ikke i `wrangler.jsonc`, fordi forhåndsvisningen av PR-er feiler med cron i
+konfigurasjonen: Workeren `wolfram-smidigprosjekt` → **Settings** → **Trigger events** → **Add** → **Cron triggers**
+→ `*/10 * * * *`. Én tjeneste som kjører hele døgnet bruker ca. 744 av 750 gratis timer i måneden hos Render.
 
 ## Skru av siden etter vurderingen
 
@@ -57,7 +61,7 @@ og sensor slipper å vente. Én tjeneste som kjører hele døgnet bruker ca. 744
 
 1. **Render:** åpne `wolfram-backend` → **Resume Web Service**. Vent til status er **Live**.
 2. **Cloudflare:** skru på `workers.dev`-adressen igjen under **Domains & Routes**.
-   Har du slettet pingen i dashbordet, kommer den tilbake ved neste push til `main`, eller legg den inn igjen der.
+   Har du slettet pingen, legg den inn igjen under **Settings → Trigger events** (`*/10 * * * *`).
 3. Sjekk at `https://<adresse>/api/helse` svarer.
 
 ## Lokalt

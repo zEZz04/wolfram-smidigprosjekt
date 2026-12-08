@@ -3,8 +3,10 @@ import "./Treff.css";
 import Header from "../components/Header/Header.jsx";
 import MatchKort from "../components/MatchKort/MatchKort.jsx";
 import Prosjekt3D from "../components/Prosjekt3D/Prosjekt3D.jsx";
+import Chip from "../components/Chip/Chip.jsx";
 import { Lenke, gaaTil } from "../navigasjon.jsx";
 import { BUDSJETT, SOVEROM, VIKTIGST, hentSvar, tekstFor } from "../svar.js";
+import { EGENKAPITAL_VALG, STANDARD_AAR, STANDARD_RENTE, hentEgenkapitalAndel, lagreEgenkapitalAndel } from "../lan.js";
 
 // Skjerm 3 i README: "Boliger som passer". Boligene som passer lyser opp i fasaden (Prosjekt3D).
 // Valgt bolig markeres både i fasaden og i listen.
@@ -14,6 +16,12 @@ export default function Treff() {
     const [feil, setFeil] = useState(false);
     const [forsok, setForsok] = useState(0);
     const [valgt, setValgt] = useState(null);
+    const [egenkapital, setEgenkapital] = useState(hentEgenkapitalAndel);
+
+    function velgEgenkapital(andel) {
+        setEgenkapital(andel);
+        lagreEgenkapitalAndel(andel);
+    }
 
     useEffect(() => {
         if (!svar) {
@@ -110,9 +118,32 @@ export default function Treff() {
                                 <Prosjekt3D bolig={valgtBolig} fremhev={fremhev} onVelg={visIListen} />
                             </section>
 
+                            <div className="treff__maaned">
+                                <span className="treff__maaned-tittel" id="egenkapital-tittel">
+                                    Vis pris per måned med egenkapital
+                                </span>
+                                <div className="treff__maaned-valg" role="radiogroup" aria-labelledby="egenkapital-tittel">
+                                    {EGENKAPITAL_VALG.map((p) => (
+                                        <Chip key={p} valgt={egenkapital === p} onClick={() => velgEgenkapital(p)}>
+                                            {p} %
+                                        </Chip>
+                                    ))}
+                                </div>
+                                <span className="treff__maaned-merknad">
+                                    {STANDARD_AAR} år og {String(STANDARD_RENTE).replace(".", ",")} % rente. Et anslag, ikke et lånetilbud.
+                                </span>
+                            </div>
+
                             <ul className="treff__liste">
                                 {passer.map((t, i) => (
-                                    <MatchKort key={t.bolig.id} treff={t} i={i} valgt={valgt === t.bolig.enhetsnummer} onVis={visIFasaden} />
+                                    <MatchKort
+                                        key={t.bolig.id}
+                                        treff={t}
+                                        i={i}
+                                        valgt={valgt === t.bolig.enhetsnummer}
+                                        onVis={visIFasaden}
+                                        egenkapitalAndel={egenkapital}
+                                    />
                                 ))}
                             </ul>
 
@@ -130,6 +161,7 @@ export default function Treff() {
                                                 i={Math.min(i, 8)}
                                                 valgt={valgt === t.bolig.enhetsnummer}
                                                 onVis={visIFasaden}
+                                                egenkapitalAndel={egenkapital}
                                             />
                                         ))}
                                     </ul>

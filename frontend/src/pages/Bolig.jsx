@@ -6,12 +6,14 @@ import "./Bolig.css";
 import Header from "../components/Header/Header.jsx";
 import Galleri from "../components/Galleri/Galleri.jsx";
 import Beliggenhet from "../components/Beliggenhet/Beliggenhet.jsx";
+import Lanekalkulator from "../components/Lanekalkulator/Lanekalkulator.jsx";
 import { Hake, Hjerte, Kryss, Skjold } from "../components/landing/Ikoner.jsx";
 import { galleriFor } from "../boligbilder.js";
 import { apneChat } from "../chat.js";
 import { byttFavoritt, useFavoritter } from "../favoritter.js";
 import { gaaTil, Lenke } from "../navigasjon.jsx";
 import { hentSvar, kroner, solTider } from "../svar.js";
+import { MIN_EGENKAPITAL, manedskostnad } from "../lan.js";
 
 // Skjerm 4 i README: én bolig. Adressen er /bolig/<enhetsnummer>, for eksempel /bolig/L0302.
 // Totalpris står øverst, sol vises med faste tidspunkter, og veien til megler er alltid synlig.
@@ -114,6 +116,12 @@ function Innhold({ bolig, treff, lagret }) {
     const navn = bolig.boligtype === "Leilighet" ? `Leilighet ${bolig.enhetsnummer}` : `${bolig.boligtype} ${bolig.enhetsnummer}`;
     const m2 = String(bolig.m2).replace(".", ",");
     const kanKjopes = bolig.status === "Ledig";
+    // Månedskostnad med 10 % egenkapital, 25 år og standard rente. Kjøperen kan regne videre i kalkulatoren.
+    const perMaaned = manedskostnad({
+        totalpris,
+        felleskostnader: bolig.felleskostnader,
+        egenkapital: totalpris * MIN_EGENKAPITAL,
+    }).totalt;
 
     const fakta = [
         ["Boligtype", bolig.boligtype],
@@ -140,6 +148,8 @@ function Innhold({ bolig, treff, lagret }) {
                         ))}
                     </dl>
                 </section>
+
+                {bolig.status !== "Solgt" && <Lanekalkulator totalpris={totalpris} felleskostnader={bolig.felleskostnader} />}
 
                 <section className="bolig__seksjon">
                     <h2>Sol og utsikt</h2>
@@ -214,6 +224,13 @@ function Innhold({ bolig, treff, lagret }) {
                         <dd>{kroner(bolig.felleskostnader)} / mnd</dd>
                     </div>
                 </dl>
+
+                {bolig.status !== "Solgt" && (
+                    <p className="bolig__maaned">
+                        <strong>Om lag {kroner(perMaaned)} i måneden</strong> med 10 % egenkapital og felleskostnader.{" "}
+                        <a href="#kalkulator">Regn på det selv</a>
+                    </p>
+                )}
 
                 <div className="bolig__knapper">
                     <button

@@ -5,6 +5,7 @@ import { Hake, Hjerte, Kryss } from "../landing/Ikoner.jsx";
 import { bildeFor } from "../../boligbilder.js";
 import { byttFavoritt, useFavoritter } from "../../favoritter.js";
 import { kroner } from "../../svar.js";
+import { manedskostnad } from "../../lan.js";
 import { apneChat } from "../../chat.js";
 import { Lenke } from "../../navigasjon.jsx";
 
@@ -13,7 +14,8 @@ import { Lenke } from "../../navigasjon.jsx";
 // mangler match og grunner, og da vises bare fakta om boligen.
 // valgt: markerer kortet (for eksempel når boligen er valgt i fasaden). onVis: viser knappen «Vis i fasaden».
 // rang og onFlytt: brukes på favoritter, der kjøperen setter boligene i prioritert rekkefølge.
-export default function MatchKort({ treff, i, valgt = false, onVis = null, rang = null, antall = 0, onFlytt = null }) {
+// egenkapitalAndel (f.eks. 10): viser «≈ X per måned» under totalprisen. Utelatt: vises ikke.
+export default function MatchKort({ treff, i, valgt = false, onVis = null, rang = null, antall = 0, onFlytt = null, egenkapitalAndel = null }) {
     const { bolig, totalpris, soverom, match, passer = false, grunner = [] } = treff;
     const bilde = bildeFor(bolig);
     const [visning, setVisning] = useState(bilde ? "bilde" : "plan");
@@ -22,6 +24,10 @@ export default function MatchKort({ treff, i, valgt = false, onVis = null, rang 
     const type = bolig.boligtype === "Leilighet" ? `Leilighet ${bolig.enhetsnummer}` : `${bolig.boligtype} ${bolig.enhetsnummer}`;
     const etasje = bolig.boligtype === "Leilighet" ? `, ${bolig.etasje}. etasje` : "";
     const lenke = `/bolig/${bolig.enhetsnummer}`;
+    const perMaaned =
+        egenkapitalAndel && bolig.status !== "Solgt"
+            ? manedskostnad({ totalpris, felleskostnader: bolig.felleskostnader, egenkapital: (totalpris * egenkapitalAndel) / 100 }).totalt
+            : null;
 
     return (
         <li
@@ -109,6 +115,13 @@ export default function MatchKort({ treff, i, valgt = false, onVis = null, rang 
                 {kroner(totalpris)}
                 <span>totalpris med omkostninger</span>
             </p>
+
+            {perMaaned !== null && (
+                <p className="matchkort__maaned">
+                    ≈ {kroner(perMaaned)}
+                    <span>per måned med lån og felleskostnader</span>
+                </p>
+            )}
 
             <div className="matchkort__merker">
                 <span className="badge badge--sun">Sol fra {bolig.sol.toLowerCase()}</span>

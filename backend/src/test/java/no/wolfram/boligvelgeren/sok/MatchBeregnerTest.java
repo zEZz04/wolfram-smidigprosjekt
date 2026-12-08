@@ -36,6 +36,16 @@ class MatchBeregnerTest {
     }
 
     @Test
+    void boligLittOverBudsjettPasserIkkeSelvMedHoyMatch() {
+        // 61 300 kr over 6 mill. (L0302 i boligdataene): 80 % match, men skal ikke telles som «passer deg»
+        var b = leilighet("L0302", 6_061_300, 3, 3, "Sør", "Ledig");
+        var t = beregner.beregn(b, new Svar(6_000_000L, 2, List.of()));
+        assertEquals(80, t.match());
+        assertFalse(t.passer());
+        assertTrue(t.grunner().get(0).tekst().startsWith("Litt over budsjettet ditt"));
+    }
+
+    @Test
     void reservertBoligPasserIkke() {
         var b = leilighet("L0205", 5_000_000, 3, 2, "Vest", "Reservert");
         var t = beregner.beregn(b, new Svar(null, 2, List.of()));

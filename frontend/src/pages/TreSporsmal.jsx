@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./TreSporsmal.css";
 import Header from "../components/Header/Header.jsx";
 import Chip from "../components/Chip/Chip.jsx";
+import Raadkalkulator from "../components/Raadkalkulator/Raadkalkulator.jsx";
 import { Pil, Skjold } from "../components/landing/Ikoner.jsx";
 import { gaaTil } from "../navigasjon.jsx";
 import { BUDSJETT, MAKS_VIKTIGST, SOVEROM, VIKTIGST, hentSvar, lagreSvar } from "../svar.js";
@@ -164,6 +165,9 @@ export default function TreSporsmal() {
                                 </button>
                             </div>
                         </form>
+
+                        {/* Utenfor skjemaet, så Enter i tallfeltene ikke sender svarene */}
+                        {steg === 0 && <Raadkalkulator onVelg={setBudsjett} />}
 
                         <div className="trygghet tresporsmal__trygghet">
                             <Skjold />

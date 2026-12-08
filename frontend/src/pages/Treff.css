@@ -101,3 +101,32 @@
     margin-bottom: 40px;
     scroll-margin-top: 100px;
 }
+
+/* Valg av egenkapital for «per måned» på kortene (skisse B). Faste valg, ingen glider (regel 5). */
+.treff__maaned {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+}
+
+.treff__maaned-tittel {
+    font: var(--text-label);
+    color: var(--ink-900);
+}
+
+.treff__maaned-valg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.treff__maaned-merknad {
+    font-size: 13px;
+    color: var(--ink-600);
+}

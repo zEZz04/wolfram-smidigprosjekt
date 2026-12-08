@@ -9,35 +9,40 @@ const HUSGRUPPER = ["Rekkehus", "Tomannsbolig", "Enebolig"]
     .map((type) => ({ type, boliger: BOLIGER.filter((b) => b.type === type) }))
     .filter((g) => g.boliger.length > 0);
 
-// Valgene for antall rom. 5 betyr "5 eller flere".
-const VALG = [2, 3, 4, 5];
+// Valgene for antall soverom, samme som spørsmål 2 (SOVEROM i svar.js). 4 betyr "4 eller flere".
+// Soverom = antall rom minus stuen, likt som på boligsiden og i backend.
+const VALG = [1, 2, 3, 4];
 
-function passerRom(bolig, rom) {
-    return rom === 5 ? bolig.rom >= 5 : bolig.rom === rom;
+function soveromFor(bolig) {
+    return Math.max(bolig.rom - 1, 1);
 }
 
-function statusFor(bolig, rom) {
+function passerSoverom(bolig, soverom) {
+    return soverom === 4 ? soveromFor(bolig) >= 4 : soveromFor(bolig) === soverom;
+}
+
+function statusFor(bolig, soverom) {
     if (bolig.status === "Solgt") return "solgt";
     if (bolig.status === "Reservert") return "reservert";
-    return passerRom(bolig, rom) ? "treff" : "ledig";
+    return passerSoverom(bolig, soverom) ? "treff" : "ledig";
 }
 
-function Vindu({ bolig, rom }) {
+function Vindu({ bolig, soverom }) {
     return (
         <span
             // key-en (se under) gjør at animasjonen spilles av på nytt ved hvert valg
-            className={`vindu vindu--${statusFor(bolig, rom)}`}
+            className={`vindu vindu--${statusFor(bolig, soverom)}`}
             style={{ "--i": bolig.id }}
-            title={`${bolig.enhet} · ${bolig.type} · ${bolig.rom} rom · ${bolig.status}`}
+            title={`${bolig.enhet} · ${bolig.type} · ${soveromFor(bolig)} soverom · ${bolig.status}`}
         />
     );
 }
 
 export default function Fasade() {
-    const [rom, setRom] = useState(3);
+    const [soverom, setSoverom] = useState(2);
 
-    const treff = BOLIGER.filter((b) => b.status === "Ledig" && passerRom(b, rom)).length;
-    const romTekst = rom === 5 ? "5 eller flere" : rom;
+    const treff = BOLIGER.filter((b) => b.status === "Ledig" && passerSoverom(b, soverom)).length;
+    const soveromTekst = soverom === 4 ? "4 eller flere" : soverom;
 
     return (
         <figure className="fasade">
@@ -50,14 +55,14 @@ export default function Fasade() {
             <div
                 className="fasade__prosjekt"
                 role="img"
-                aria-label={`Illustrasjon av prosjektet med ${BOLIGER.length} boliger. ${treff} ledige boliger har ${romTekst} rom.`}
+                aria-label={`Illustrasjon av prosjektet med ${BOLIGER.length} boliger. ${treff} ledige boliger har ${soveromTekst} soverom.`}
             >
                 <div className="fasade__bygg">
                     <div className="fasade__tak" />
                     <div className="fasade__rutenett">
                         {ETASJER.map((etasje) =>
                             LEILIGHETER.filter((b) => b.etasje === etasje).map((b) => (
-                                <Vindu key={`${b.id}-${rom}`} bolig={b} rom={rom} />
+                                <Vindu key={`${b.id}-${soverom}`} bolig={b} soverom={soverom} />
                             )),
                         )}
                     </div>
@@ -70,7 +75,7 @@ export default function Fasade() {
                             {gruppe.boliger.map((b) => (
                                 <div className="fasade__hus" key={b.id}>
                                     <span className="fasade__hustak" />
-                                    <Vindu key={`${b.id}-${rom}`} bolig={b} rom={rom} />
+                                    <Vindu key={`${b.id}-${soverom}`} bolig={b} soverom={soverom} />
                                 </div>
                             ))}
                         </div>
@@ -79,12 +84,12 @@ export default function Fasade() {
             </div>
 
             <figcaption className="fasade__panel">
-                <span className="fasade__sporsmal">Hvor mange rom trenger du?</span>
+                <span className="fasade__sporsmal">Hvor mange soverom trenger du?</span>
 
-                <div className="fasade__valg" role="radiogroup" aria-label="Antall rom">
+                <div className="fasade__valg" role="radiogroup" aria-label="Antall soverom">
                     {VALG.map((v) => (
-                        <Chip key={v} valgt={rom === v} onClick={() => setRom(v)}>
-                            {v === 5 ? "5+" : v} rom
+                        <Chip key={v} valgt={soverom === v} onClick={() => setSoverom(v)}>
+                            {v === 4 ? "4+" : v} soverom
                         </Chip>
                     ))}
                 </div>

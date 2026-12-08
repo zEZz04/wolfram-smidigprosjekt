@@ -14,3 +14,6 @@ services:
         sync: false
       - key: GEMINI_MODELL
         value: gemini-flash-lite-latest
+      # Siden går over https på nett, så innloggingen sendes bare kryptert
+      - key: COOKIE_SECURE
+        value: "true"

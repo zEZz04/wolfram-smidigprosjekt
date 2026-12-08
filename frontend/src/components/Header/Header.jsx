@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Hjerte } from "../landing/Ikoner.jsx";
 import { Lenke } from "../../navigasjon.jsx";
 import { useFavoritter } from "../../favoritter.js";
+import { fornavn, loggUt, useBruker } from "../../bruker.js";
 
 // Header etter README kapittel 7. Står på alle sider.
 const LENKER = [
@@ -16,6 +17,12 @@ export default function Header({ alltidBakgrunn = false, antallFavoritter }) {
     const antall = antallFavoritter ?? lagrede.length;
     const [scrollet, setScrollet] = useState(false);
     const [aapen, setAapen] = useState(false);
+    // undefined mens vi sjekker innloggingen, så knappen ikke blinker fra «Logg inn» til navnet
+    const bruker = useBruker();
+    const her = window.location.pathname;
+    const tilInnlogging = her === "/" || her.startsWith("/logg-inn") || her.startsWith("/opprett-bruker")
+        ? "/logg-inn"
+        : `/logg-inn?neste=${encodeURIComponent(her + window.location.search)}`;
 
     // Headeren får bakgrunn når man har scrollet litt ned
     useEffect(() => {
@@ -74,6 +81,26 @@ export default function Header({ alltidBakgrunn = false, antallFavoritter }) {
                 {antall}
               </span>
                         </Lenke>
+                        {bruker === null && (
+                            <Lenke til={tilInnlogging} className="header__favoritter" onClick={lukk}>
+                                Logg inn
+                            </Lenke>
+                        )}
+                        {bruker && (
+                            <span className="header__bruker">
+                                <span className="header__navn">Hei, {fornavn(bruker)}</span>
+                                <button
+                                    type="button"
+                                    className="header__loggut"
+                                    onClick={() => {
+                                        lukk();
+                                        loggUt();
+                                    }}
+                                >
+                                    Logg ut
+                                </button>
+                            </span>
+                        )}
                         <Lenke className="knapp knapp--primar knapp--liten" til="/megler" onClick={lukk}>
                             Snakk med megler
                         </Lenke>

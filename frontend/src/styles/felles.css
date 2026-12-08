@@ -342,6 +342,36 @@
     height: 20px;
 }
 
+/* Innlogget: «Hei, Kari» og en liten «Logg ut»-knapp */
+.header__bruker {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: var(--text-label);
+    color: var(--fjord-900);
+}
+
+.header__navn {
+    padding: 0 4px;
+}
+
+.header__loggut {
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    font: var(--text-label);
+    font-weight: 400;
+    color: var(--ink-600);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.header__loggut:hover {
+    color: var(--fjord-900);
+}
+
 .header__antall {
     min-width: 24px;
     padding: 2px 8px;

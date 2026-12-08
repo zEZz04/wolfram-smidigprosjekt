@@ -1,0 +1,164 @@
+/* Sidene «Logg inn» og «Opprett bruker» (/logg-inn, /opprett-bruker). Samme oppsett som /megler. */
+
+.logginn {
+    /* Headeren ligger fast øverst (76 px), og chat-knappen skal ikke dekke skjemaet */
+    padding: calc(76px + 48px) 0 120px;
+}
+
+.logginn__oppsett {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 56px;
+    align-items: start;
+    animation: kort-opp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.logginn__tittel {
+    margin: 0 0 16px;
+    font: var(--text-heading-1);
+    letter-spacing: -0.02em;
+    color: var(--fjord-900);
+}
+
+.logginn__tekst p {
+    margin: 0 0 24px;
+    font: var(--text-body-lg);
+    color: var(--ink-600);
+}
+
+.logginn__punkter {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.logginn__punkter li {
+    position: relative;
+    padding-left: 28px;
+    color: var(--ink-900);
+}
+
+.logginn__punkter li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fjord-500);
+}
+
+.logginn__kort {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 900px) {
+    .logginn__oppsett {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .logginn__tittel {
+        font: var(--text-heading-2);
+        font-size: 34px;
+        line-height: 40px;
+    }
+
+    .logginn__kort {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logginn__oppsett {
+        animation: none;
+    }
+}
+
+.logginn__kort {
+    max-width: 480px;
+}
+
+.logginn__passord {
+    position: relative;
+    display: flex;
+}
+
+.logginn__passord input {
+    flex: 1;
+    min-width: 0;
+    padding-right: 72px;
+}
+
+.logginn__vis {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font: var(--text-label);
+    color: var(--fjord-900);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.logginn__vis:hover {
+    background: var(--mist);
+}
+
+.logginn__vis:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 1px;
+}
+
+.logginn__hint {
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-600);
+}
+
+.logginn__bytt {
+    margin: 0;
+    text-align: center;
+    color: var(--ink-600);
+}
+
+.logginn__bytt a {
+    font-weight: 600;
+    color: var(--fjord-900);
+}
+
+.logginn__allerede {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.logginn__allerede h2 {
+    margin: 0;
+    font: var(--text-heading-2);
+    font-size: 26px;
+    line-height: 32px;
+    color: var(--fjord-900);
+}
+
+.logginn__allerede p {
+    margin: 0 0 12px;
+    color: var(--ink-600);
+}
+
+.meglerskjema__feil:focus {
+    outline: none;
+}

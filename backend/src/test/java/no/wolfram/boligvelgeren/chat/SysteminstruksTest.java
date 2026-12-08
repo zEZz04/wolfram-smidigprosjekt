@@ -32,6 +32,11 @@ class SysteminstruksTest {
     }
 
     @Test
+    void berOmBoligLinjeSaaNettsidenKanViseKort() {
+        assertTrue(tekst.contains("Avslutt alltid svaret med en egen linje som starter med BOLIGER:"));
+    }
+
+    @Test
     void merkerKveldssolOgMorgensol() {
         assertEquals(" (kveldssol)", Systeminstruks.solTid("Sør/Vest"));
         assertEquals(" (kveldssol)", Systeminstruks.solTid("Sørvest"));

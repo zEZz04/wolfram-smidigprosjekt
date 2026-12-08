@@ -12,6 +12,16 @@ function sett(ny) {
     lyttere.forEach((l) => l());
 }
 
+// For kode utenfor React, for eksempel favoritter.js, som må vite når noen logger inn eller ut
+export function paBrukerEndring(lytter) {
+    lyttere.add(lytter);
+    return () => lyttere.delete(lytter);
+}
+
+export function naaverendeBruker() {
+    return bruker;
+}
+
 async function hentMeg() {
     try {
         const svar = await fetch("/api/bruker/meg");

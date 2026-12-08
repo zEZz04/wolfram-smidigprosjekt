@@ -9,12 +9,14 @@ import SendValg from "../components/SendValg/SendValg.jsx";
 import { Hjerte, Pil } from "../components/landing/Ikoner.jsx";
 import { flyttFavoritt, useFavoritter } from "../favoritter.js";
 import { Lenke } from "../navigasjon.jsx";
+import { useBruker } from "../bruker.js";
 import { hentSvar, kroner } from "../svar.js";
 
 // Skjerm 7 i README: "Favoritter og visning". Boligene kjøperen har lagret, i prioritert rekkefølge.
 // Sammenligning («Bare forskjeller», stolper og «Bedre»), rangering med piler, og «Send valget» (steg 4).
 export default function Favoritter() {
     const favoritter = useFavoritter();
+    const bruker = useBruker();
     const [svar] = useState(hentSvar);
     const [boliger, setBoliger] = useState(null);
     const [treff, setTreff] = useState({});
@@ -80,6 +82,22 @@ export default function Favoritter() {
                 <div className="beholder">
                     <p className="eyebrow">Favoritter</p>
                     <h1 className="treff__tittel">{boliger ? tittel : "Henter favorittene dine"}</h1>
+
+                    {bruker === null && (
+                        <div className="favoritter__konto">
+                            <p>
+                                Favorittene dine er bare lagret i denne nettleseren. Oppretter du en bruker, lagres de på kontoen din.
+                            </p>
+                            <div className="favoritter__kontoknapper">
+                                <Lenke className="knapp knapp--sekundar knapp--liten" til="/opprett-bruker?neste=%2Ffavoritter">
+                                    Opprett bruker
+                                </Lenke>
+                                <span>
+                                    Har du allerede en bruker? <Lenke til="/logg-inn?neste=%2Ffavoritter">Logg inn</Lenke>
+                                </span>
+                            </div>
+                        </div>
+                    )}
 
                     {feil && (
                         <div className="treff__feil" role="alert">

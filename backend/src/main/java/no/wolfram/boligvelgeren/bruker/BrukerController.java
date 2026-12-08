@@ -83,9 +83,7 @@ public class BrukerController {
 
     @GetMapping("/meg")
     public ResponseEntity<Map<String, Object>> meg(HttpServletRequest foresporsel) {
-        HttpSession okt = foresporsel.getSession(false);
-        Object id = okt == null ? null : okt.getAttribute(OKT_NOKKEL);
-        Optional<Bruker> bruker = id instanceof Long l ? brukere.finnMedId(l) : Optional.empty();
+        Optional<Bruker> bruker = Innlogget.brukerId(foresporsel).flatMap(brukere::finnMedId);
         return bruker.map(b -> ResponseEntity.ok(offentlig(b)))
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("feil", "Du er ikke logget inn.")));
     }

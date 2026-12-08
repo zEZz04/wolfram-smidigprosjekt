@@ -9,6 +9,7 @@ import Visning from "./pages/Visning.jsx";
 import Bekreftelse from "./pages/Bekreftelse.jsx";
 import LoggInn from "./pages/LoggInn.jsx";
 import Chat from "./components/Chat/Chat.jsx";
+import FavorittTips from "./components/FavorittTips/FavorittTips.jsx";
 import { useSti } from "./navigasjon.jsx";
 
 // Enkel ruting: /sporsmal viser de tre spørsmålene, /treff viser boligene som passer, /favoritter viser lagrede boliger,
@@ -20,6 +21,7 @@ export default function App() {
         <>
             <Side />
             <Chat />
+            <FavorittTips />
         </>
     );
 }

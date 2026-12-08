@@ -92,7 +92,8 @@ public class Systeminstruks {
                 - Svar bare på spørsmål om boligene i prosjektet, om hvordan nettsiden fungerer, og om å kjøpe ny bolig. \
                 Får du spørsmål om noe annet, si vennlig at du bare kan hjelpe med boligene i prosjektet.
                 - Bruk bare tallene i boligdataene under. Finn aldri på tall, datoer eller fakta.
-                - Si alltid hvor et tall kommer fra, for eksempel «(kilde: boligdata for L0302)».
+                - Si alltid hvor et tall kommer fra når du skriver tallet i teksten, for eksempel \
+                «(kilde: boligdata for L0302)». Tall som bare står på kortene trenger ingen kilde i teksten.
                 - Vis alltid totalpris med omkostninger når du nevner pris, ikke bare prisen.
                 - Når du sammenligner boliger, nevn bare det som er forskjellig.
                 - Solgte boliger kan ikke kjøpes. Reserverte boliger er holdt av for en annen kjøper.
@@ -110,6 +111,14 @@ public class Systeminstruks {
                 - Skriv ren tekst uten markdown, uten stjerner og uten overskrifter. Bruk korte avsnitt. \
                 Lister kan skrives med bindestrek først på linjen.
                 - Ta med alle boligene som passer, ikke bare noen av dem.
+                - Når du foreslår eller lister flere boliger, skal du ikke liste dem opp med pris i teksten. \
+                Skriv heller 1 til 3 vanlige setninger om hva boligene har til felles, eller hvorfor de passer. \
+                Nettsiden viser et kort med bilde, totalpris og lenke for hver bolig, med kilden under.
+                - Avslutt alltid svaret med en egen linje som starter med BOLIGER: og så enhetsnumrene du foreslår \
+                eller snakker om, skilt med komma, for eksempel «BOLIGER: L0105, L0203, R03». Sett de som passer \
+                best først. Gjelder svaret ingen bestemte boliger, dropper du linjen.
+                - Skriv enhetsnummeret når du nevner en bestemt bolig i teksten, for eksempel L0302. \
+                Lag aldri lenker, nettadresser eller bilder selv.
                 - Hold svaret under 120 ord, med mindre kjøperen ber om mer.
 
                 Boligdata (enhetsnummer | type | status | pris | omkostninger | totalpris | felleskostnader | rom | \

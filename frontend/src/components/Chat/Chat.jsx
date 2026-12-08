@@ -3,6 +3,7 @@ import "./Chat.css";
 import { CHAT_HENDELSE, renTekst } from "../../chat.js";
 import { Kryss, Pil } from "../landing/Ikoner.jsx";
 import MeglerSkjema from "../MeglerSkjema/MeglerSkjema.jsx";
+import ChatSvar from "./ChatSvar.jsx";
 
 // «Spør om boligen» (README kapittel 10, skjerm 5). Svarene kommer fra /api/chat, som bruker Gemini.
 // Chatten erstatter ikke megler: «Send til megler» ligger alltid i panelet (prinsippet «Alltid en vei til et menneske»).
@@ -64,6 +65,12 @@ export default function Chat() {
     useEffect(() => {
         listeRef.current?.scrollTo({ top: listeRef.current.scrollHeight, behavior: "smooth" });
     }, [meldinger, venter]);
+
+    // På mobil dekker chatten hele skjermen, så den lukkes når kjøperen åpner en bolig.
+    // På større skjermer blir den stående, så kjøperen kan fortsette samtalen.
+    function vedBoliglenke() {
+        if (window.matchMedia("(max-width: 560px)").matches) setApen(false);
+    }
 
     function lukk() {
         setApen(false);
@@ -155,10 +162,10 @@ export default function Chat() {
                         )}
 
                         {meldinger.map((m, i) => (
-                            <p key={i} className={`chat__boble chat__boble--${m.rolle}`}>
+                            <div key={i} className={`chat__boble chat__boble--${m.rolle}`}>
                                 <span className="chat__hvem">{m.rolle === "bot" ? "Boligvelgeren" : "Du"}</span>
-                                {m.tekst}
-                            </p>
+                                {m.rolle === "bot" ? <ChatSvar tekst={m.tekst} onApne={vedBoliglenke} /> : m.tekst}
+                            </div>
                         ))}
 
                         {venter && (

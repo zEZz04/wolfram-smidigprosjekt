@@ -302,3 +302,104 @@
         animation: none;
     }
 }
+
+/* Boliger i svaret fra boten: enhetsnummeret blir en lenke, og under svaret kommer et lite kort per bolig */
+.chat__enhet {
+    font-weight: 600;
+    color: var(--fjord-900);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.chat__enhet:hover {
+    color: var(--fjord-700);
+}
+
+.chat__boliger {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    white-space: normal;
+}
+
+.chat__bolig {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--ink-900);
+    text-decoration: none;
+    transition:
+            border-color 0.2s,
+            transform 0.2s;
+}
+
+.chat__bolig:hover {
+    border-color: var(--fjord-500);
+    transform: translateY(-1px);
+}
+
+.chat__bolig:focus-visible,
+.chat__enhet:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 2px;
+}
+
+.chat__boligbilde {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: calc(var(--radius-md) - 4px);
+    object-fit: cover;
+}
+
+.chat__boliginfo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chat__bolignavn {
+    font-weight: 600;
+    color: var(--fjord-900);
+}
+
+.chat__boligfakta {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-600);
+}
+
+.chat__boligpris {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+}
+
+.chat__boligstatus {
+    flex: none;
+    align-self: flex-start;
+}
+
+.chat__flere {
+    align-self: flex-start;
+    min-height: 36px;
+    padding: 4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat__bolig {
+        transition: none;
+    }
+}
+
+.chat__kilde {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-600);
+}

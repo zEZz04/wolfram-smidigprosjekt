@@ -41,6 +41,21 @@ Det er greit, fordi dataene er fiktive.
 
 Adressen til backenden står i `frontend/wrangler.jsonc` under `vars`. Bytter dere backend, endre den der.
 
+## Brukere og database
+
+Brukerne lagres i en database. Uten oppsett bruker backenden H2 i minnet. Det virker med en gang, men alle
+brukere forsvinner når Render starter tjenesten på nytt, for eksempel etter en ny deploy.
+
+Skal brukerne bli lagret, lag en Postgres-database (for eksempel gratis hos Neon eller Supabase) og legg inn
+disse under `wolfram-backend` → **Environment** på Render:
+
+- `SPRING_DATASOURCE_URL`: `jdbc:postgresql://<vert>:5432/<database>?sslmode=require`
+- `SPRING_DATASOURCE_USERNAME`
+- `SPRING_DATASOURCE_PASSWORD`
+
+Tabellen lages av seg selv første gang backenden starter (`backend/src/main/resources/schema.sql`).
+Innloggingen huskes i en informasjonskapsel. `COOKIE_SECURE=true` i `render.yaml` gjør at den bare sendes over https.
+
 ## Holde backenden våken
 
 Workeren pinger `/api/helse` hvert 10. minutt (`scheduled` i `frontend/worker/index.js`), så backenden aldri sovner

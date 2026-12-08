@@ -7,3 +7,11 @@ create table if not exists bruker (
     passord    varchar(100) not null,
     opprettet  timestamp    not null
 );
+
+-- Favorittene til en bruker. plass er rekkefølgen kjøperen har satt, 0 er den de helst vil ha.
+create table if not exists favoritt (
+    bruker_id  bigint      not null references bruker(id) on delete cascade,
+    enhet      varchar(10) not null,
+    plass      int         not null,
+    primary key (bruker_id, enhet)
+);

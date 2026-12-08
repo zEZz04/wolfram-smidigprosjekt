@@ -56,3 +56,36 @@
     width: 24px;
     height: 24px;
 }
+
+/* Boksen øverst når kjøperen ikke er logget inn */
+.favoritter__konto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin: 20px 0 32px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--mist);
+}
+
+.favoritter__konto p {
+    flex: 1 1 320px;
+    margin: 0;
+    color: var(--ink-900);
+}
+
+.favoritter__kontoknapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    color: var(--ink-600);
+}
+
+.favoritter__kontoknapper a:not(.knapp) {
+    font-weight: 600;
+    color: var(--fjord-900);
+}

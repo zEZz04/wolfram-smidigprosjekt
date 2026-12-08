@@ -1,0 +1,86 @@
+/* Melding om favoritter, nede til venstre så den ikke dekker chat-knappen til høyre */
+.favoritttips {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 65;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: min(400px, calc(100vw - 32px));
+    padding: 16px 12px 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    animation: favoritttips-inn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes favoritttips-inn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.favoritttips__tekst {
+    margin: 0;
+    font: var(--text-body);
+    color: var(--ink-900);
+}
+
+.favoritttips__tekst strong {
+    color: var(--fjord-900);
+}
+
+.favoritttips__knapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.favoritttips__innhold {
+    flex: 1;
+    min-width: 0;
+}
+
+.favoritttips__lukk {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink-600);
+    cursor: pointer;
+}
+
+.favoritttips__lukk:hover {
+    background: var(--mist);
+}
+
+.favoritttips__lukk:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 1px;
+}
+
+.favoritttips__lukk svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 560px) {
+    .favoritttips {
+        left: 16px;
+        bottom: 84px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .favoritttips {
+        animation: none;
+    }
+}

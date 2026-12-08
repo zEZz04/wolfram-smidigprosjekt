@@ -1,0 +1,97 @@
+/* Lånekalkulatoren på boligsiden (skisse A). Bruker bare variablene i tokens.css. */
+
+.lanekalkulator {
+    display: grid;
+    gap: var(--space-7);
+}
+
+.lanekalkulator h2,
+.lanekalkulator .bolig__forklaring {
+    margin-bottom: 0;
+}
+
+.lanekalkulator__felt {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.lanekalkulator__rad {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+}
+
+.lanekalkulator__rad label,
+.lanekalkulator__etikett {
+    font: var(--text-label);
+    color: var(--ink-900);
+}
+
+.lanekalkulator__verdi {
+    font: 600 22px/28px var(--font-display);
+    color: var(--fjord-900);
+}
+
+.lanekalkulator__verdi small {
+    font: var(--text-body);
+    font-size: 15px;
+    color: var(--ink-600);
+}
+
+.lanekalkulator input[type="range"] {
+    width: 100%;
+    min-height: 32px;
+    accent-color: var(--fjord-900);
+    cursor: pointer;
+}
+
+.lanekalkulator__grenser {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-600);
+}
+
+.lanekalkulator__valg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.lanekalkulator__resultat {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+    background: var(--fjord-900);
+    color: var(--white);
+}
+
+.lanekalkulator__resultat dt {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.lanekalkulator__resultat dd {
+    margin: 4px 0 0;
+    font: 600 22px/30px var(--font-display);
+}
+
+.lanekalkulator__resultat small {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.lanekalkulator__totalt {
+    color: var(--sun-100);
+}
+
+@media (max-width: 600px) {
+    .lanekalkulator__resultat {
+        grid-template-columns: 1fr;
+    }
+}

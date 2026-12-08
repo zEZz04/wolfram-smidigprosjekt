@@ -261,3 +261,19 @@
         animation: none;
     }
 }
+
+/* «Om lag X i måneden» under prisdelene, med lenke ned til lånekalkulatoren */
+.bolig__maaned {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--match-100);
+    color: var(--match-ink);
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.bolig__maaned a {
+    color: var(--match-ink);
+    font-weight: 600;
+}

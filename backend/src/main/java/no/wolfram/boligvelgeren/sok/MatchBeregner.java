@@ -16,7 +16,8 @@ import no.wolfram.boligvelgeren.sok.Treff.Grunn;
  *
  * Match-prosenten er summen av tre deler:
  * budsjett 40 poeng, soverom 35 poeng og «hva er viktigst» 25 poeng.
- * En bolig regnes som «passer deg» når den er ledig og har minst 75 % match.
+ * En bolig regnes som «passer deg» når den er ledig, er innenfor budsjettet og har minst 75 % match.
+ * Boliger som er inntil 5 % over budsjettet, får grunnen «Litt over budsjettet» og vises under «Andre boliger».
  * Solgte boliger tas ikke med.
  */
 @Component
@@ -44,7 +45,8 @@ public class MatchBeregner {
         int poeng = budsjett(b, svar.budsjett(), grunner)
                 + soverom(b, svar.soverom(), grunner)
                 + viktigst(b, svar.viktigstEllerTom(), grunner);
-        boolean passer = "Ledig".equalsIgnoreCase(b.status()) && poeng >= GRENSE_PASSER;
+        boolean innenforBudsjett = svar.budsjett() == null || b.totalpris() <= svar.budsjett();
+        boolean passer = "Ledig".equalsIgnoreCase(b.status()) && innenforBudsjett && poeng >= GRENSE_PASSER;
         return new Treff(b, b.totalpris(), b.soverom(), poeng, passer, List.copyOf(grunner));
     }
 
@@ -57,10 +59,11 @@ public class MatchBeregner {
             grunner.add(new Grunn("Innenfor budsjettet ditt", true));
             return POENG_BUDSJETT;
         }
-        grunner.add(new Grunn(kr(over) + " over budsjettet ditt", false));
         if (b.totalpris() <= budsjett * 1.05) {
+            grunner.add(new Grunn("Litt over budsjettet ditt: " + kr(over), false));
             return POENG_BUDSJETT / 2;
         }
+        grunner.add(new Grunn(kr(over) + " over budsjettet ditt", false));
         if (b.totalpris() <= budsjett * 1.10) {
             return POENG_BUDSJETT / 4;
         }

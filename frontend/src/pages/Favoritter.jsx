@@ -143,7 +143,7 @@ export default function Favoritter() {
                                 </Lenke>
                             </div>
 
-                            {lagrede.length > 1 && <Sammenligning lagrede={lagrede} />}
+                            {lagrede.length > 1 && <Sammenligning lagrede={lagrede} viktigst={svar?.viktigst ?? []} />}
 
                             <h2 className="treff__undertittel">Din rekkefølge</h2>
                             <p className="treff__forklaring">

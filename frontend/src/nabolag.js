@@ -265,7 +265,7 @@ export function adresseFor(bolig) {
         case "Leilighet":
             return {
                 gate: "Dalveien 12",
-                tillegg: `oppgang ${nr <= 3 ? "A" : "B"}, leilighet H${bolig.enhetsnummer.slice(1)}`,
+                tillegg: `oppgang ${nr <= 3 ? "A" : "B"}, leilighet ${bolig.enhetsnummer}`,
             };
         case "Rekkehus":
             return { gate: `Dalveien 14 ${"ABCD"[nr - 1] ?? ""}`.trim(), tillegg: null };

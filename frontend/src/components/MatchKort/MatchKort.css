@@ -380,3 +380,20 @@
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* «≈ X per måned» under totalprisen på treffsiden (skisse B) */
+.matchkort__maaned {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: var(--sun-100);
+    font: 600 20px/26px var(--font-display);
+    color: var(--sun-ink);
+}
+
+.matchkort__maaned span {
+    display: block;
+    font: var(--text-body);
+    font-size: 13px;
+    line-height: 18px;
+}

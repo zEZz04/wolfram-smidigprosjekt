@@ -13,5 +13,12 @@
     },
     "vars": {
         "BACKEND_URL": "https://wolfram-backend.onrender.com"
+    },
+    // Forhåndsvisningen Cloudflare lager for hver PR («npx wrangler preview») må ha sine egne variabler.
+    // Vi har bare én backend, så forhåndsvisningene bruker den samme som nettsiden.
+    "previews": {
+        "vars": {
+            "BACKEND_URL": "https://wolfram-backend.onrender.com"
+        }
     }
 }

@@ -571,6 +571,56 @@
     background: var(--sold);
 }
 
+/* ===================== Bryter «Tegning | 3D» og 3D-visningen ===================== */
+
+/* Bryteren bruker utseendet fra Kartbytte, men ligger øverst til høyre i fasaden */
+.kartbytte.fasade__visning {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    left: auto;
+    z-index: 3;
+    margin: 0;
+}
+
+/* 3D-scenen fyller hele området over panelet, også luften der tegningen har himmel */
+.fasade__3d {
+    position: relative;
+    z-index: 1;
+    height: 424px;
+    margin: -64px -32px 0;
+    cursor: grab;
+    animation: inn 0.6s both;
+}
+
+.fasade__3d:active {
+    cursor: grabbing;
+}
+
+.fasade__hint {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    font: 500 13px/18px var(--font-sans);
+    color: var(--ink-600);
+    pointer-events: none;
+}
+
+/* «Laster 3D …» og beskjeden når 3D ikke virker */
+.fasade__melding {
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    z-index: 3;
+    max-width: 55%;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    font: 500 13px/18px var(--font-sans);
+    color: var(--ink-600);
+}
+
 /* ===================== Målet ===================== */
 
 .maal {
@@ -1354,5 +1404,20 @@
 
     .oppfordring__boks {
         padding: 32px 24px;
+    }
+
+    .fasade__3d {
+        height: 340px;
+        margin: -40px -20px 0;
+    }
+
+    .kartbytte.fasade__visning {
+        top: 8px;
+        right: 8px;
+    }
+
+    .fasade__melding {
+        top: 58px;
+        max-width: calc(100% - 32px);
     }
 }

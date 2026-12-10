@@ -1,0 +1,55 @@
+/* Bryteren «Tegning | 3D» og 3D-modellen på treffsiden og boligsiden */
+
+.prosjektvisning {
+    display: grid;
+    gap: 8px;
+}
+
+/* Samme utseende som Kartbytte, men står over tegningen i stedet for oppå kartet */
+.kartbytte.prosjektvisning__bryter {
+    position: static;
+    justify-self: start;
+    margin: 0;
+}
+
+.prosjektvisning__melding {
+    margin: 0;
+    font: 500 13px/18px var(--font-sans);
+    color: var(--ink-600);
+}
+
+/* Rammen rundt 3D-modellen, lik rammen rundt tegningen */
+.prosjektvisning__lerret {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+}
+
+.prosjektvisning__hint {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    font: 500 13px/18px var(--font-sans);
+    color: var(--ink-600);
+    pointer-events: none;
+}
+
+/* Forklaringen under 3D følger fargene i modellen (README: FasadeEnhet) */
+.prosjektvisning__3d .p3d__forklaring .er-treff {
+    background: var(--match-600);
+    border-color: var(--match-600);
+}
+
+.prosjektvisning__3d .p3d__forklaring .er-reservert {
+    background: var(--fjord-100);
+    border-style: dashed;
+}
+
+@media (max-width: 600px) {
+    .prosjektvisning__lerret {
+        height: 300px;
+    }
+}

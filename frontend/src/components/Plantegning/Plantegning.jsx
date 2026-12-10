@@ -3,7 +3,7 @@ import "./Plantegning.css";
 // Enkel plantegning tegnet ut fra boligdataene: antall rom, kvadratmeter og solretning.
 // Det er en illustrasjon, ikke en ekte tegning fra salgsoppgaven.
 
-const B = 320; // bredde i SVG-enheter
+export const B = 320; // bredde i SVG-enheter
 const VEGG = 3;
 
 // Retningene vi kan finne i kolonnen "sol" i boliger.csv
@@ -16,7 +16,7 @@ const RETNINGER = {
     sørøst: [0.7, 0.7],
 };
 
-function solRetninger(sol) {
+export function solRetninger(sol) {
     const tekst = sol.toLowerCase();
     if (RETNINGER[tekst]) return [RETNINGER[tekst]];
     return tekst
@@ -26,7 +26,7 @@ function solRetninger(sol) {
 }
 
 // Deler boligen i rom: stue og kjøkken til venstre, soverom til høyre, bad og entré nederst til høyre
-function lagRom(bolig) {
+export function lagRom(bolig) {
     const soverom = Math.max(bolig.rom - 1, 1);
     const hoyde = Math.round(B / (bolig.m2 > 120 ? 1.35 : 1.55));
     const stueB = Math.round(B * (soverom >= 3 ? 0.46 : 0.52));

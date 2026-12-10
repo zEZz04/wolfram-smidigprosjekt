@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./Beliggenhet.css";
 import Nabolagskart from "../Nabolagskart/Nabolagskart.jsx";
-import Prosjekt3D from "../Prosjekt3D/Prosjekt3D.jsx";
+import ProsjektVisning from "../Prosjekt3D/ProsjektVisning.jsx";
 import Nabolagskart3D from "../Nabolagskart/Nabolagskart3D.jsx";
 import Kartbytte from "../Nabolagskart/Kartbytte.jsx";
 import { Lenke } from "../../navigasjon.jsx";
@@ -36,7 +36,7 @@ export default function Beliggenhet({ bolig }) {
             </p>
 
             <h3 className="beliggenhet__undertittel">Hvor i prosjektet {bolig.enhetsnummer} ligger</h3>
-            <Prosjekt3D bolig={bolig} />
+            <ProsjektVisning bolig={bolig} />
 
             <h3 className="beliggenhet__undertittel">Nærmeste steder</h3>
             <div className="beliggenhet__oppsett">

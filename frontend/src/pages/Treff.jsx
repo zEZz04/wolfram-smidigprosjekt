@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./Treff.css";
 import Header from "../components/Header/Header.jsx";
 import MatchKort from "../components/MatchKort/MatchKort.jsx";
-import Prosjekt3D from "../components/Prosjekt3D/Prosjekt3D.jsx";
+import ProsjektVisning from "../components/Prosjekt3D/ProsjektVisning.jsx";
 import Chip from "../components/Chip/Chip.jsx";
 import { Lenke, gaaTil } from "../navigasjon.jsx";
 import { BUDSJETT, SOVEROM, VIKTIGST, hentSvar, tekstFor } from "../svar.js";
@@ -115,7 +115,7 @@ export default function Treff() {
                                 <h2 className="treff__undertittel" id="fasaden-tittel">
                                     Her ligger boligene som passer
                                 </h2>
-                                <Prosjekt3D bolig={valgtBolig} fremhev={fremhev} onVelg={visIListen} />
+                                <ProsjektVisning bolig={valgtBolig} fremhev={fremhev} onVelg={visIListen} />
                             </section>
 
                             <div className="treff__maaned">

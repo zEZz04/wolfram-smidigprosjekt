@@ -1,9 +1,7 @@
 import { useState } from "react";
 import "./Beliggenhet.css";
-import Nabolagskart from "../Nabolagskart/Nabolagskart.jsx";
+import Kartvisning from "../Nabolagskart/Kartvisning.jsx";
 import ProsjektVisning from "../Prosjekt3D/ProsjektVisning.jsx";
-import Nabolagskart3D from "../Nabolagskart/Nabolagskart3D.jsx";
-import Kartbytte from "../Nabolagskart/Kartbytte.jsx";
 import { Lenke } from "../../navigasjon.jsx";
 import { adresseFor, gange, KATEGORIER, POSTSTED, STEDER } from "../../nabolag.js";
 
@@ -14,7 +12,6 @@ const NAERMEST = ["buss", "butikk", "barnehage", "skole"];
 
 export default function Beliggenhet({ bolig }) {
     const [valgt, setValgt] = useState(null);
-    const [tredje, setTredje] = useState(true);
     const adresse = adresseFor(bolig);
 
     return (
@@ -59,12 +56,7 @@ export default function Beliggenhet({ bolig }) {
             </div>
 
             <div className="beliggenhet__kart">
-                <Kartbytte tredje={tredje} onBytt={setTredje} />
-                {tredje ? (
-                    <Nabolagskart3D steder={STEDER} valgt={valgt} onVelg={setValgt} fremhevet={null} bolig={bolig} />
-                ) : (
-                    <Nabolagskart steder={STEDER} valgt={valgt} onVelg={setValgt} fremhevet={null} bolig={bolig} />
-                )}
+                <Kartvisning steder={STEDER} valgt={valgt} onVelg={setValgt} fremhevet={null} bolig={bolig} />
             </div>
             <p className="beliggenhet__merknad">
                 Trykk på et sted for å se gangveien fra døra di. Illustrasjon, ikke ekte kart.{" "}

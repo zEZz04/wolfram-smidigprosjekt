@@ -223,6 +223,10 @@ Favorittene lagres i nettleseren (localStorage) som en liste med enhetsnumre, se
 - Tegnes i kode ut fra boligdataene: stue og kjøkken til venstre, soverom til høyre, bad og entré nederst.
 - Solretningen vises med en sol i `sun-500` utenfor veggen på solsiden, og nord er markert med en pil.
 - Teksten «Illustrasjon, ikke ekte plantegning» står alltid under.
+- I galleriet på boligsiden kan kjøperen bytte mellom «Tegning» og «3D». 3D viser plantegningen som et dukkehus uten 
+  tak, med navn og m² i hvert rom. Sola står på solsiden og kaster skygger fra veggene, så man ser hvilke rom som 
+  får sol. Rommene regnes ut av samme kode som tegningen (`lagRom`), så de to viser alltid det samme. Komponentene 
+  er `Plantegning3D` og `PlantegningVisning`.
 
 ### Chat («Spør om boligene»)
 
@@ -287,6 +291,15 @@ Varsler og valg lagres bare i minnet i prototypen, og navn og kontaktinfo lagres
 - Hver leilighet og hvert hus er en lenke til boligsiden og kan brukes med tastaturet. Tegningen har en beskrivelse for skjermlesere.
 - Komponenten ligger i `src/components/Prosjekt3D/`. [FYLL INN: ekte plassering av leilighetene fra plantegningene til EIER AS]
 
+### 3D-modell (ProsjektModell)
+
+- Ekte 3D-modell av prosjektet laget med three.js (`@react-three/fiber` og `@react-three/drei`). Kjøperen kan dra for å snu og scrolle eller knipe for å zoome. Illustrasjon, ikke tegninger fra arkitekten.
+- Én felles modell (`src/components/Prosjekt3D/ProsjektModell.jsx`) brukes på forsiden, treffsiden, boligsiden og i nabolaget, så prosjektet ser likt ut overalt.
+- Overalt står en bryter «Tegning | 3D» i samme stil som `Kartbytte`. Tegningen vi hadde er alltid standard. 3D lastes først når kjøperen trykker, og virker ikke 3D, vises tegningen med en kort beskjed.
+- Farger: ledig er `white`, reservert `fjord-100` med kant i `fjord-500`, solgt `sold`, passer deg `match-600`, og boligen kjøperen ser på er `fjord-900` med kartnål. Byggene er `fjord-700` med tak i `fjord-900`. Trær er i fjordfarger, fordi grønt bare brukes for «passer deg». Fargene hentes fra `tokens.css`.
+- På treffsiden markerer et trykk på en bolig kortet i listen. På boligsiden går et trykk til boligen.
+- Modellen lages fra `boliger.csv`: leilighetsbygget får så mange etasjer og leiligheter som filen har, og nye hus settes automatisk ved siden av det siste huset av samme type. Tegningene (`Prosjekt3D` og nabolagskartet) har plassene skrevet inn for hånd og må oppdateres selv.
+- Etasjevelgeren finnes bare i tegningen. I 3D står det «Vil du se én etasje ovenfra, velg Tegning».
 ### Nabolagskart
 
 - Illustrert kart over nabolaget på siden `/nabolaget` og på boligsiden, tegnet i SVG som en situasjonsplan. Det er merket «Illustrasjon, ikke ekte kart».
@@ -301,7 +314,7 @@ Varsler og valg lagres bare i minnet i prototypen, og navn og kontaktinfo lagres
 - På mobil holder kartet en lesbar størrelse og kan dras sidelengs. Det starter midt i kartet, der boligene ligger.
 - Alle steder, navn, avstander og rutetider er fiktive og ligger i `src/nabolag.js`. Gangtiden regnes ut fra lengden på ruten fra døra (1 kartenhet er 2 meter, 80 meter i minuttet). [FYLL INN: ekte steder, avstander og rutetider fra EIER AS når adressen er kjent]
 - Kartet vises som standard i isometrisk 3D (`Nabolagskart3D`), i samme stil som Prosjekt3D: en modellplate med kant, bygg i høyden med saltak eller flatt tak, trær i skogen og parken, og prosjektbyggene i fjord-farger. Stedene svever over byggene sine på en tynn stang, så de er lette å treffe. Fotsporene har en hvit kant, så de synes også over mørke tak.
-- En bryter over kartet bytter mellom «3D» og «Flatt kart». Det flate kartet viser avstandene uten skjevhet. Begge bruker de samme stedene, rutene og gangtidene.
+- - En bryter over kartet bytter mellom «3D» (3D-tegningen), «Flatt kart» og «3D-modell». 3D-modellen er hele nabolaget i ekte 3D (`NabolagModell`), med prosjektet fra `ProsjektModell` i midten. Stedene er knapper som svever over byggene, og fotsporene dukker opp ett etter ett. Alle tre bruker de samme stedene, rutene og gangtidene. Bryteren ligger i `Kartvisning`.
 - Komponentene ligger i `src/components/Nabolagskart/`.
 
 ### TrygghetsBoks
@@ -353,7 +366,8 @@ Boligsiden (skjerm 4) har bildegalleriet, faktaene, sol og utsikt og beliggenhet
 - Klikkbare flater er minst 44 × 44 px.
 - Bruk ekte `<button>`, `<a>`, `<input>` og `<label>`. Aldri `onClick` på en `<div>`.
 - Farger som skal skilles, skiller seg også i lyshet, ikke bare i fargetone.
-- Siden skal fungere på mobil, fordi mange kommer fra Instagram og Finn. Menyen og kolonnene brytes under hverandre på smal skjerm.
+- Siden skal fungere på mobil, fordi mange kommer fra Instagram og Finn. Menyen og kolonnene brytes under hverandre på smal skjerm. 
+- 3D-visningene er et tillegg, aldri det eneste. Tegningene, listene og tekstene viser det samme og fungerer med tastatur. Stedene i 3D-modellen av nabolaget er ekte knapper.
 
 ## 10. Språk og tone
 

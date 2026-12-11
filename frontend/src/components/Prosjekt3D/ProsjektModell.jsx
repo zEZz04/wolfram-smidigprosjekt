@@ -6,9 +6,14 @@ import { BOLIGER } from "../../data/boliger.js";
 import { GANGVEI_Y, PROSJEKT } from "../../nabolag.js";
 
 // Ekte 3D-modell av prosjektet (three.js), laget fra boliger.csv.
-// Brukes på forsiden (Fasade3D), på treffsiden og på boligsiden (ProsjektVisning), så modellen er lik overalt.
-// Byggene står på samme plass som i nabolagskartet og Prosjekt3D (PROSJEKT i src/nabolag.js).
+// Brukes på forsiden (Fasade3D), på treffsiden og boligsiden (ProsjektVisning) og i nabolaget (NabolagModell),
+// så prosjektet ser likt ut overalt. Byggene står på samme plass som i nabolagskartet (PROSJEKT i src/nabolag.js).
 // Illustrasjon, ikke tegninger fra arkitekten.
+//
+// Oppdateres automatisk fra boliger.csv:
+// - Leilighetsbygget får så mange etasjer og leiligheter per etasje som CSV-en har.
+// - Hus som står i PROSJEKT i nabolag.js står der. Nye hus (for eksempel R05) settes ved siden av
+//   det siste huset av samme type, og modellplaten og trærne tilpasser seg.
 //
 // statusFor(bolig) sier hvordan hver bolig skal vises: "ledig", "reservert", "solgt", "treff" eller "valgt".
 // onVelg(enhet) er valgfri. Gis den, kan man trykke på boligene.
@@ -17,7 +22,8 @@ const SKALA = 0.1; // 10 kartenheter blir 1 enhet i 3D
 const ETASJE_H = 1.3;
 const HUS_ETASJER = 2;
 const TAK_H = 0.9;
-const PLATE_KANT = 1.5; // hvor mye modellplaten går utenfor prosjektet
+const PLATE_KANT = 15; // hvor mye modellplaten går utenfor byggene, i kartenheter
+const HUS_MELLOMROM = 6; // mellom et nytt hus og huset før, i kartenheter
 
 const [SONE_X, SONE_Y, SONE_B, SONE_D] = PROSJEKT.sone;
 const MIDT_X = SONE_X + SONE_B / 2;
@@ -32,8 +38,8 @@ function iRommet([x, y, b, d]) {
     return { x: tilX(x + b / 2), z: tilZ(y + d / 2), bredde: b * SKALA, dybde: d * SKALA };
 }
 
-const LEIL = iRommet(PROSJEKT.bygg.find((b) => b.id === "leiligheter").rekt);
-const HUSENE = PROSJEKT.bygg.filter((b) => b.id !== "leiligheter").map((b) => ({ id: b.id, ...iRommet(b.rekt) }));
+const LEIL_REKT = PROSJEKT.bygg.find((b) => b.id === "leiligheter").rekt;
+const LEIL = iRommet(LEIL_REKT);
 
 // Leilighet L0302 er i 3. etasje og nummer 2 fra vest. Nummer 1 til 6 ligger på rad fra vest mot øst.
 const LEILIGHETER = BOLIGER.filter((b) => b.type === "Leilighet");
@@ -41,7 +47,35 @@ const ANTALL_ETASJER = Math.max(...LEILIGHETER.map((b) => b.etasje));
 const PER_ETASJE = Math.max(...LEILIGHETER.map((b) => Number(b.enhet.slice(-2))));
 const LEIL_BREDDE = LEIL.bredde / PER_ETASJE;
 
-// Trær rundt prosjektet, i kartkoordinater
+// Alle husene i boliger.csv får en plass i kartet (se forklaringen øverst)
+function plasserHusene() {
+    const kjente = new Map(PROSJEKT.bygg.map((b) => [b.id, b.rekt]));
+    const sisteAvType = {};
+    PROSJEKT.bygg.filter((b) => b.id !== "leiligheter").forEach((b) => (sisteAvType[b.id[0]] = b.rekt));
+
+    return BOLIGER.filter((b) => b.type !== "Leilighet").map((bolig) => {
+        let rekt = kjente.get(bolig.enhet);
+        if (!rekt) {
+            const forrige = sisteAvType[bolig.enhet[0]] ?? [SONE_X + SONE_B - 60, SONE_Y + SONE_D - 50, 38, 40];
+            rekt = [forrige[0] + forrige[2] + HUS_MELLOMROM, forrige[1], forrige[2], forrige[3]];
+            sisteAvType[bolig.enhet[0]] = rekt;
+        }
+        return { bolig, rekt, ...iRommet(rekt) };
+    });
+}
+const HUSENE = plasserHusene();
+const ALLE_REKT = [LEIL_REKT, ...HUSENE.map((h) => h.rekt)];
+
+// Modellplaten dekker sonen og alle husene, også nye hus utenfor sonen
+const PLATE = (() => {
+    const venstre = Math.min(SONE_X, ...ALLE_REKT.map((r) => r[0] - PLATE_KANT));
+    const topp = Math.min(SONE_Y, ...ALLE_REKT.map((r) => r[1] - PLATE_KANT));
+    const hoyre = Math.max(SONE_X + SONE_B, ...ALLE_REKT.map((r) => r[0] + r[2] + PLATE_KANT));
+    const bunn = Math.max(SONE_Y + SONE_D, ...ALLE_REKT.map((r) => r[1] + r[3] + PLATE_KANT));
+    return iRommet([venstre, topp, hoyre - venstre, bunn - topp]);
+})();
+
+// Trær rundt prosjektet, i kartkoordinater. Trær som havner oppå et hus, blir borte.
 const TRAER = [
     [620, 268],
     [655, 300],
@@ -50,10 +84,10 @@ const TRAER = [
     [412, 258],
     [410, 398],
     [304, 322],
-];
+].filter(([x, y]) => !ALLE_REKT.some(([rx, ry, rb, rd]) => x > rx - 8 && x < rx + rb + 8 && y > ry - 8 && y < ry + rd + 8));
 
 // Fargene hentes fra tokens.css, så 3D bruker nøyaktig de samme fargene som resten av siden.
-function lesFarger() {
+export function lesFarger() {
     const stil = getComputedStyle(document.documentElement);
     const hent = (navn) => stil.getPropertyValue(`--${navn}`).trim();
     return {
@@ -64,6 +98,8 @@ function lesFarger() {
         mist: hent("mist"),
         hvit: hent("white"),
         linje: hent("line"),
+        ink600: hent("ink-600"),
+        noytral: hent("bar-neutral"),
         solgt: hent("sold"),
         treff: hent("match-600"),
         treffLys: hent("match-100"),
@@ -91,9 +127,9 @@ function lagKlikk(bolig, onVelg, setPeker) {
         },
         onPointerOver: (e) => {
             e.stopPropagation();
-            setPeker(true);
+            setPeker?.(true);
         },
-        onPointerOut: () => setPeker(false),
+        onPointerOut: () => setPeker?.(false),
     };
 }
 
@@ -129,7 +165,7 @@ function Vindu3D({ status, farger, posisjon, rotasjon = 0, bredde, hoyde, klikk 
 }
 
 // Kartnål over boligen som er valgt
-function Nal({ posisjon, farger, storrelse = 1 }) {
+export function Nal({ posisjon, farger, storrelse = 1 }) {
     return (
         <group position={posisjon} scale={storrelse}>
             <mesh position={[0, 0.45, 0]} rotation={[Math.PI, 0, 0]} castShadow>
@@ -199,11 +235,11 @@ function Leilighetsbygg({ statusFor, onVelg, setPeker, farger }) {
     );
 }
 
-function Hus({ hus, bolig, statusFor, onVelg, setPeker, farger }) {
+function Hus({ hus, statusFor, onVelg, setPeker, farger }) {
     const hoyde = HUS_ETASJER * ETASJE_H;
     const takform = useMemo(() => lagTakform(hus.dybde), [hus.dybde]);
-    const status = bolig ? statusFor(bolig) : "ledig";
-    const klikk = bolig ? lagKlikk(bolig, onVelg, setPeker) : {};
+    const status = statusFor(hus.bolig);
+    const klikk = lagKlikk(hus.bolig, onVelg, setPeker);
 
     return (
         <group position={[hus.x, 0, hus.z]}>
@@ -219,41 +255,40 @@ function Hus({ hus, bolig, statusFor, onVelg, setPeker, farger }) {
             </mesh>
 
             {/* Ett vindu per etasje mot sør og mot nord */}
-            {bolig &&
-                Array.from({ length: HUS_ETASJER }, (_, e) => {
-                    const y = e * ETASJE_H + ETASJE_H / 2;
-                    return (
-                        <group key={e}>
-                            <Vindu3D
-                                status={status}
-                                farger={farger}
-                                posisjon={[0, y, hus.dybde / 2 + 0.01]}
-                                bredde={hus.bredde * 0.55}
-                                hoyde={ETASJE_H * 0.55}
-                                klikk={klikk}
-                            />
-                            <Vindu3D
-                                status={status}
-                                farger={farger}
-                                posisjon={[0, y, -hus.dybde / 2 - 0.01]}
-                                rotasjon={Math.PI}
-                                bredde={hus.bredde * 0.55}
-                                hoyde={ETASJE_H * 0.55}
-                                klikk={klikk}
-                            />
-                        </group>
-                    );
-                })}
+            {Array.from({ length: HUS_ETASJER }, (_, e) => {
+                const y = e * ETASJE_H + ETASJE_H / 2;
+                return (
+                    <group key={e}>
+                        <Vindu3D
+                            status={status}
+                            farger={farger}
+                            posisjon={[0, y, hus.dybde / 2 + 0.01]}
+                            bredde={hus.bredde * 0.55}
+                            hoyde={ETASJE_H * 0.55}
+                            klikk={klikk}
+                        />
+                        <Vindu3D
+                            status={status}
+                            farger={farger}
+                            posisjon={[0, y, -hus.dybde / 2 - 0.01]}
+                            rotasjon={Math.PI}
+                            bredde={hus.bredde * 0.55}
+                            hoyde={ETASJE_H * 0.55}
+                            klikk={klikk}
+                        />
+                    </group>
+                );
+            })}
 
             {status === "valgt" && <Nal posisjon={[0, hoyde + TAK_H + 0.3, 0]} farger={farger} />}
         </group>
     );
 }
 
-// Enkle trær. De er i fjordfarger, fordi grønt bare brukes for «passer deg».
-function Tre({ x, z, farger }) {
+// Enkle trær. De er i nøytrale farger, fordi grønt bare brukes for «passer deg».
+export function Tre({ posisjon, farger, storrelse = 1 }) {
     return (
-        <group position={[x, 0, z]}>
+        <group position={posisjon} scale={storrelse}>
             <mesh position={[0, 0.35, 0]} castShadow>
                 <cylinderGeometry args={[0.1, 0.12, 0.7, 8]} />
                 <meshStandardMaterial color={farger.fjord900} />
@@ -268,32 +303,45 @@ function Tre({ x, z, farger }) {
 
 // Modellplaten med kant og gangveien gjennom prosjektet, som i nabolagskartet
 function Tomt({ farger }) {
-    const bredde = SONE_B * SKALA + PLATE_KANT * 2;
-    const dybde = SONE_D * SKALA + PLATE_KANT * 2;
-
     return (
-        <group>
+        <group position={[PLATE.x, 0, PLATE.z]}>
             <mesh position={[0, -0.25, 0]} receiveShadow>
-                <boxGeometry args={[bredde, 0.5, dybde]} />
+                <boxGeometry args={[PLATE.bredde, 0.5, PLATE.dybde]} />
                 <meshStandardMaterial color={farger.fjord100} roughness={1} />
             </mesh>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.002, 0]} receiveShadow>
-                <planeGeometry args={[bredde, dybde]} />
+                <planeGeometry args={[PLATE.bredde, PLATE.dybde]} />
                 <meshStandardMaterial color={farger.mist} roughness={1} />
             </mesh>
 
             {/* Gangveien fra vest mot øst */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, tilZ(GANGVEI_Y)]} receiveShadow>
-                <planeGeometry args={[bredde, 1]} />
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, tilZ(GANGVEI_Y) - PLATE.z]} receiveShadow>
+                <planeGeometry args={[PLATE.bredde, 1]} />
                 <meshStandardMaterial color={farger.linje} roughness={1} />
             </mesh>
+        </group>
+    );
+}
 
+// Selve prosjektet, uten kamera og lys. Brukes inni ProsjektModell og inni NabolagModell.
+export function ProsjektScene({ statusFor, onVelg = null, setPeker = null, farger }) {
+    return (
+        <group>
+            <Tomt farger={farger} />
             {TRAER.map(([x, y]) => (
-                <Tre key={`${x}-${y}`} x={tilX(x)} z={tilZ(y)} farger={farger} />
+                <Tre key={`${x}-${y}`} posisjon={[tilX(x), 0, tilZ(y)]} farger={farger} />
+            ))}
+            <Leilighetsbygg statusFor={statusFor} onVelg={onVelg} setPeker={setPeker} farger={farger} />
+            {HUSENE.map((hus) => (
+                <Hus key={hus.bolig.id} hus={hus} statusFor={statusFor} onVelg={onVelg} setPeker={setPeker} farger={farger} />
             ))}
         </group>
     );
 }
+
+// Hvor midten av prosjektet ligger i kartet, og hvor mange kartenheter én 3D-enhet er (brukes av NabolagModell)
+export const PROSJEKT_MIDT = [MIDT_X, MIDT_Y];
+export const KARTENHETER_PER_ENHET = 1 / SKALA;
 
 export default function ProsjektModell({ statusFor, onVelg = null }) {
     const farger = useMemo(lesFarger, []);
@@ -322,19 +370,7 @@ export default function ProsjektModell({ statusFor, onVelg = null }) {
                 shadow-camera-bottom={-24}
             />
 
-            <Tomt farger={farger} />
-            <Leilighetsbygg statusFor={statusFor} onVelg={onVelg} setPeker={setPeker} farger={farger} />
-            {HUSENE.map((hus) => (
-                <Hus
-                    key={hus.id}
-                    hus={hus}
-                    bolig={BOLIGER.find((b) => b.enhet === hus.id)}
-                    statusFor={statusFor}
-                    onVelg={onVelg}
-                    setPeker={setPeker}
-                    farger={farger}
-                />
-            ))}
+            <ProsjektScene statusFor={statusFor} onVelg={onVelg} setPeker={setPeker} farger={farger} />
 
             <OrbitControls
                 target={[0, 1.5, 0]}

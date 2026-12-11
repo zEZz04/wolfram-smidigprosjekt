@@ -1,0 +1,108 @@
+/* 3D-modellen av nabolaget (NabolagModell) og beskjeder fra Kartvisning */
+
+.nm3d {
+    position: relative;
+    height: 560px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--mist);
+    touch-action: none;
+}
+
+/* Stedene: en knapp med ikon og navn som svever over bygget */
+.nm3d__sted {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px 4px 4px;
+    border: 2px solid var(--fjord-900);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    font: var(--text-label);
+    font-size: 13px;
+    color: var(--ink-900);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+            background-color 0.2s,
+            color 0.2s,
+            opacity 0.2s;
+}
+
+.nm3d__sted svg {
+    width: 24px;
+    height: 24px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--fjord-100);
+    fill: none;
+    stroke: var(--fjord-900);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nm3d__sted:hover {
+    border-color: var(--fjord-500);
+}
+
+.nm3d__sted:focus-visible {
+    outline: 3px solid var(--fjord-500);
+    outline-offset: 2px;
+}
+
+.nm3d__sted[aria-pressed="true"] {
+    background: var(--fjord-900);
+    color: var(--white);
+}
+
+.nm3d__sted[aria-pressed="true"] svg {
+    background: var(--fjord-700);
+    stroke: var(--white);
+}
+
+.nm3d__sted.er-dempet {
+    opacity: 0.35;
+}
+
+.nm3d__her {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--fjord-900);
+    font: var(--text-label);
+    font-size: 13px;
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.nm3d__nord {
+    font: 600 13px var(--font-sans);
+    color: var(--ink-600);
+}
+
+.nm3d__hint {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    font: 500 13px/18px var(--font-sans);
+    color: var(--ink-600);
+    pointer-events: none;
+}
+
+.nm3d__melding {
+    margin: 0 8px 8px;
+    font: 500 13px/18px var(--font-sans);
+    color: var(--ink-600);
+}
+
+@media (max-width: 700px) {
+    .nm3d {
+        height: 440px;
+    }
+
+    .nm3d__hint {
+        right: 16px;
+    }
+}

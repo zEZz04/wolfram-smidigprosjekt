@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import "./Galleri.css";
-import Plantegning from "../Plantegning/Plantegning.jsx";
+import PlantegningVisning from "../Plantegning/PlantegningVisning.jsx";
 
 // Bildegalleri på boligsiden. Bla med pilene, piltastene, ved å sveipe eller ved å trykke på et lite bilde.
 // Plantegningen ligger sist, så kjøperen finner den på samme sted som bildene.
@@ -44,7 +44,7 @@ export default function Galleri({ bolig, bilder }) {
                 <figure key={valgt} className={`galleri__bilde${retning < 0 ? " galleri__bilde--tilbake" : ""}`}>
                     {naa.plan ? (
                         <div className="galleri__plan">
-                            <Plantegning bolig={bolig} />
+                            <PlantegningVisning bolig={bolig} />
                         </div>
                     ) : (
                         <img src={naa.src} alt={`Illustrasjon: ${naa.tekst.toLowerCase()} i en ${bolig.boligtype.toLowerCase()} av samme type som ${bolig.enhetsnummer}`} draggable="false" />

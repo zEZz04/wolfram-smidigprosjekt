@@ -2,9 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./Nabolaget.css";
 import Header from "../components/Header/Header.jsx";
 import Chip from "../components/Chip/Chip.jsx";
-import Nabolagskart from "../components/Nabolagskart/Nabolagskart.jsx";
-import Nabolagskart3D from "../components/Nabolagskart/Nabolagskart3D.jsx";
-import Kartbytte from "../components/Nabolagskart/Kartbytte.jsx";
+import Kartvisning from "../components/Nabolagskart/Kartvisning.jsx";
 import { Pil } from "../components/landing/Ikoner.jsx";
 import { Lenke } from "../navigasjon.jsx";
 import { useFavoritter } from "../favoritter.js";
@@ -15,7 +13,6 @@ import { adresseFor, avstandTekst, boligFraEnhet, gange, KATEGORIER, nesteAvgang
 export default function Nabolaget() {
     const [profil, setProfil] = useState("alle");
     const [valgt, setValgt] = useState(null);
-    const [tredje, setTredje] = useState(true);
     const kartRef = useRef(null);
 
     // Boligen fra lenken huskes som et valg selv om den ikke er lagret som favoritt
@@ -95,12 +92,7 @@ export default function Nabolaget() {
 
                     <div className="nabolag__oppsett">
                         <div className="nabolag__kart" ref={kartRef}>
-                            <Kartbytte tredje={tredje} onBytt={setTredje} />
-                            {tredje ? (
-                                <Nabolagskart3D steder={STEDER} valgt={valgt} onVelg={setValgt} fremhevet={fremhevet} bolig={bolig} />
-                            ) : (
-                                <Nabolagskart steder={STEDER} valgt={valgt} onVelg={setValgt} fremhevet={fremhevet} bolig={bolig} />
-                            )}
+                            <Kartvisning steder={STEDER} valgt={valgt} onVelg={setValgt} fremhevet={fremhevet} bolig={bolig} />
                             <p className="nabolag__merknad">
                                 Illustrasjon, ikke ekte kart. Steder, avstander og rutetider er eksempler.
                                 <span className="nabolag__dra"> Dra i kartet for å se mer.</span>

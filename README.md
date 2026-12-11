@@ -11,6 +11,7 @@ nok til å melde seg på visning. Laget for EIER AS i emnet PRO203 Smidig prosje
 | Frontend | React med Vite |
 | Kjøring | Docker og Docker Compose |
 | Planlegging | Scrumwise |
+| 3D | three.js med React Three Fiber og drei |
 | Design | (docs/design/README Design% - Boligvelgeren.md) |
 
 ---
@@ -100,6 +101,8 @@ npm run dev
 | `port is already allocated` / `Port 8080 was already in use` | Noe kjører allerede. Stopp backend i IntelliJ (■) eller `npm run dev` (`Ctrl + C`) |
 | `Could not read package.json` | Du står i feil mappe. Kjør `cd frontend` først |
 | `permission denied: ./mvnw` | Kjør `chmod +x mvnw` i `backend` |
+| `Found another Vite dev process` | `npm run dev` kjører allerede et annet sted. Bruk den, eller stopp den med `kill <PID>` (tallet står i feilmeldingen) |
+| Treffsiden eller boligsiden står på «Henter boliger …» | Backend kjører ikke. Bruk `docker compose up --build`, eller start backend i tillegg til `npm run dev` |
 
 ---
 
